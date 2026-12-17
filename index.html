@@ -966,21 +966,92 @@
               <span class="sticky-counter-kicker">PROJECT INDEX</span>
               <div class="sticky-counter-display">
                 <span class="sticky-counter-num" id="project-sticky-num">01.</span>
-                <span class="sticky-counter-total">/ 04</span>
+                <span class="sticky-counter-total">/ 05</span>
               </div>
-              <p class="sticky-counter-label" id="project-sticky-label" data-i18n="proj-3-title">Book Fair &amp; Literature</p>
+              <p class="sticky-counter-label" id="project-sticky-label" data-i18n="nabd-title">Nabd Masr</p>
               <div class="sticky-counter-dots">
                 <span class="sticky-dot active" data-dot-index="0"></span>
                 <span class="sticky-dot" data-dot-index="1"></span>
                 <span class="sticky-dot" data-dot-index="2"></span>
                 <span class="sticky-dot" data-dot-index="3"></span>
+                <span class="sticky-dot" data-dot-index="4"></span>
               </div>
             </div>
           </aside>
           <div class="project-list">
-            <article class="project-card project-featured reveal" data-aos="fade-up" data-aos-delay="100" data-project-num="01." data-project-title="Book Fair &amp; Literature" data-preview-img="porto.webp">
+            <article class="project-card project-featured reveal" data-aos="fade-up" data-aos-delay="100" data-project-num="01." data-project-title="Nabd Masr" data-preview-img="nabd-masr.webp">
               <div class="project-visual visual-book">
                 <span class="project-index" aria-hidden="true">01</span>
+                <!-- Browser Mockup Frame (Click to open nabd-masr.mp4 demo) -->
+                <div class="device-mockup mockup-web"
+                     data-open-modal="project-video-modal"
+                     data-video="nabd-masr.mp4"
+                     data-poster="nabd-masr.webp"
+                     data-title="Nabd Masr"
+                     data-title-i18n="nabd-title"
+                     data-kicker="Data Engineering &lt;span&gt;•&lt;/span&gt; DEPI"
+                     data-kicker-i18n="nabd-kicker"
+                     data-asset="nabd-masr.mp4"
+                     data-demo-url="https://github.com/ahmeddaoud07/nabd-masr-data-platform/blob/main/Project_Documentation.pdf"
+                     data-demo-label="Project documentation"
+                     data-demo-i18n="nabd-docs"
+                     data-repo-url="https://github.com/ahmeddaoud07/nabd-masr-data-platform"
+                     tabindex="0" role="button" aria-haspopup="dialog" aria-label="Watch demo video for Nabd Masr">
+                  <div class="mockup-header">
+                    <div class="mockup-dots" aria-hidden="true">
+                      <span class="mockup-dot dot-red"></span>
+                      <span class="mockup-dot dot-yellow"></span>
+                      <span class="mockup-dot dot-green"></span>
+                    </div>
+                    <div class="mockup-address-bar">
+                      <span class="lock-icon" aria-hidden="true">🔒</span>
+                      <span>Nabd Masr · Egypt Traffic &amp; Transit</span>
+                    </div>
+                  </div>
+                  <div class="mockup-body mockup-porto-body">
+                    <img src="nabd-masr.webp" alt="Nabd Masr traffic map in simulation mode" class="mockup-porto-img" width="1280" height="800" loading="lazy" />
+                    <div class="mockup-play-pill-corner" aria-hidden="true">
+                      <span data-i18n="nabd-play-pill">Video Demo</span>
+                    </div>
+                    <div class="mockup-play-overlay" aria-hidden="true">
+                      <div class="play-btn-pulse">
+                        <span class="play-icon-triangle">▶</span>
+                      </div>
+                      <span class="play-badge-label" data-i18n="nabd-play-badge">Watch the dashboard demo</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="project-details">
+                <p class="card-kicker" data-i18n="nabd-kicker">Data Engineering <span>•</span> DEPI Graduation Project</p>
+                <h3 class="project-hover-title" data-preview-img="nabd-masr.webp" data-preview-tag="Azure SQL • DEPI" data-i18n="nabd-title">Nabd Masr</h3>
+                <p class="project-desc" data-i18n="nabd-desc">Our team built a traffic dashboard for six major roads in Cairo and Alexandria. The demo uses simulated data for 18 buses.</p>
+                <div class="project-breakdown">
+                  <p class="role-item"><b data-i18n="proj-lbl-role">Role:</b> <span data-i18n="nabd-role">Azure SQL database design and analytical views.</span></p>
+                  <p><b data-i18n="proj-lbl-techstack">Tech Stack</b><span data-i18n="nabd-tools">Azure SQL Database · T-SQL · Azure Stream Analytics · Streamlit</span></p>
+                  <p><b data-i18n="proj-lbl-c">Challenge</b><span data-i18n="nabd-c">Traffic sensors, buses and weather feeds report at different times.</span></p>
+                  <p><b data-i18n="proj-lbl-a">Action</b><span data-i18n="nabd-a">I designed the SQL tables and wrote views to select the latest reading for each road and bus.</span></p>
+                  <p><b data-i18n="proj-lbl-r">Result</b><span data-i18n="nabd-r">The dashboard shows current congestion alongside two-hour speed trends.</span></p>
+                </div>
+                <div class="project-actions">
+                  <a class="button button-primary button-sm project-live-btn" href="https://github.com/ahmeddaoud07/nabd-masr-data-platform/blob/main/Project_Documentation.pdf" target="_blank" rel="noopener noreferrer">
+                    <span data-i18n="nabd-docs">Project documentation</span>
+                    <span class="btn-arrow" aria-hidden="true">↗</span>
+                  </a>
+                  <a class="button button-ghost button-sm project-repo-btn" href="https://github.com/ahmeddaoud07/nabd-masr-data-platform" target="_blank" rel="noopener noreferrer">
+                    <svg class="btn-git-icon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+                    </svg>
+                    <span data-i18n="proj-repo-btn">GitHub Repo</span>
+                    <span class="btn-arrow" aria-hidden="true">↗</span>
+                  </a>
+                  <a class="text-link" href="#contact"><span data-i18n="proj-ask">Ask about this project</span> <span class="btn-arrow" aria-hidden="true">→</span></a>
+                </div>
+              </div>
+</article>
+            <article class="project-card reveal" data-aos="fade-up" data-aos-delay="150" data-project-num="02." data-project-title="Book Fair &amp; Literature" data-preview-img="porto.webp">
+              <div class="project-visual visual-book">
+                <span class="project-index" aria-hidden="true">02</span>
                 <!-- Browser Mockup Frame (Click to open market.mp4 demo) -->
                 <div class="device-mockup mockup-web" 
                      data-open-modal="project-video-modal" 
@@ -1048,9 +1119,11 @@
                 </div>
               </div>
             </article>
-            <article class="project-card reveal" data-aos="fade-up" data-aos-delay="150" data-project-num="02." data-project-title="NTI MITM Lab — ARP Spoofing" data-preview-img="man%20in%20the%20middle.webp">
+
+            <!-- 03. Fatma El-Zahraa Client Project -->
+            <article class="project-card reveal" data-aos="fade-up" data-aos-delay="200" data-project-num="03." data-project-title="NTI MITM Lab — ARP Spoofing" data-preview-img="man%20in%20the%20middle.webp">
               <div class="project-visual visual-mitm visual-mitm-lab">
-                <span class="project-index" aria-hidden="true">02</span>
+                <span class="project-index" aria-hidden="true">03</span>
                 <!-- Browser Mockup Frame (Click to open man in the middle video.mp4 demo) -->
                 <div class="device-mockup mockup-web" 
                      data-open-modal="project-video-modal" 
@@ -1119,10 +1192,10 @@
               </div>
             </article>
 
-            <!-- 03. Fatma El-Zahraa Client Project -->
-            <article class="project-card reveal" data-aos="fade-up" data-aos-delay="200" data-project-num="03." data-project-title="Fatma El-Zahraa - Personal Portfolio" data-preview-img="fatma_port.png">
+            <!-- 04. Mohamed Hamdy Client Project -->
+            <article class="project-card reveal" data-aos="fade-up" data-aos-delay="250" data-project-num="04." data-project-title="Fatma El-Zahraa - Personal Portfolio" data-preview-img="fatma_port.png">
               <div class="project-visual visual-fatma">
-                <span class="project-index" aria-hidden="true">03</span>
+                <span class="project-index" aria-hidden="true">04</span>
                 <!-- Browser Mockup Frame -->
                 <div class="device-mockup mockup-web" tabindex="0" role="region" aria-label="Mockup preview of Fatma El-Zahraa Personal Portfolio">
                   <div class="mockup-header">
@@ -1175,10 +1248,9 @@
               </div>
             </article>
 
-            <!-- 04. Mohamed Hamdy Client Project -->
-            <article class="project-card reveal" data-aos="fade-up" data-aos-delay="250" data-project-num="04." data-project-title="Mohamed Hamdy - Professional Portfolio" data-preview-img="hamdy_port.png">
+            <article class="project-card reveal" data-aos="fade-up" data-aos-delay="300" data-project-num="05." data-project-title="Mohamed Hamdy - Professional Portfolio" data-preview-img="hamdy_port.png">
               <div class="project-visual visual-hamdy">
-                <span class="project-index" aria-hidden="true">04</span>
+                <span class="project-index" aria-hidden="true">05</span>
                 <!-- Browser Mockup Frame -->
                 <div class="device-mockup mockup-web" tabindex="0" role="region" aria-label="Mockup preview of Mohamed Hamdy Professional Portfolio">
                   <div class="mockup-header">
@@ -2059,6 +2131,6 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script src="script.js?v=21" defer></script>
+    <script src="script.js?v=22" defer></script>
   </body>
 </html>
