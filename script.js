@@ -1881,8 +1881,18 @@
   // 8. Sticky Project Counter (01., 02., 03.) & Floating Hover Preview Image
   const stickyNumEl = document.getElementById('project-sticky-num');
   const stickyLabelEl = document.getElementById('project-sticky-label');
-  const stickyDots = document.querySelectorAll('.sticky-dot');
   const allProjectCards = [...document.querySelectorAll('#projects .project-card')];
+  const stickyTotalEl = document.querySelector('.sticky-counter-total');
+  const stickyDotsEl = document.querySelector('.sticky-counter-dots');
+  const formatProjectNumber = (number) => String(number).padStart(2, '0');
+  const stickyDots = allProjectCards.map((_, index) => {
+    const dot = document.createElement('span');
+    dot.className = 'sticky-dot';
+    dot.classList.toggle('active', index === 0);
+    return dot;
+  });
+  if (stickyTotalEl) stickyTotalEl.textContent = `/ ${formatProjectNumber(allProjectCards.length)}`;
+  stickyDotsEl?.replaceChildren(...stickyDots);
   let activeProjectIndex = 0;
 
   const getLocalizedProjectTitle = (card) => {
@@ -1900,7 +1910,7 @@
     if (!allProjectCards.length) return;
     const clampedIdx = Math.max(0, Math.min(allProjectCards.length - 1, index));
     const card = allProjectCards[clampedIdx];
-    const numStr = card.getAttribute('data-project-num') || `0${clampedIdx + 1}.`;
+    const numStr = card.getAttribute('data-project-num') || `${formatProjectNumber(clampedIdx + 1)}.`;
     const h3 = card.querySelector('h3');
     const i18nKey = h3 ? h3.getAttribute('data-i18n') : null;
     const titleText = getLocalizedProjectTitle(card);
