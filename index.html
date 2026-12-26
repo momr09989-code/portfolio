@@ -42,6 +42,7 @@
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
     <link rel="stylesheet" href="styles.css?v=21" />
     <link rel="preload" as="image" href="profile.webp" type="image/webp" />
+    <style>html:lang(ar) .db-en, html:not(:lang(ar)) .db-ar { display: none; }</style>
   </head>
   <body>
     <div id="global-mouse-glow" aria-hidden="true"></div>
@@ -432,6 +433,30 @@
             <h3 class="certificates-title" data-i18n="cert-sec-title" data-aos="fade-up">Professional Certifications</h3>
           </div>
           <div class="certificates-grid">
+            <article class="certificate-card" data-aos="fade-up" id="databricks-fundamentals">
+              <a class="cert-card-media" href="https://credentials.databricks.com/13c0a87e-dc54-4296-b57d-9da4185031ce" target="_blank" rel="noopener noreferrer" style="display:grid;place-items:center;background:#fff">
+                <img src="https://credentials.databricks.com/assets/themes/credentials.databricks.com/images/databricks-logo.png" alt="Databricks Fundamentals — Omar Ebied" width="1420" height="224" loading="lazy" style="position:static;width:72%;height:auto;object-fit:contain" />
+              </a>
+              <div class="cert-card-body">
+                <div class="cert-header">
+                  <div class="cert-meta">
+                    <p class="card-kicker">Databricks Academy <span>•</span> <time datetime="2026-12-26">26 / 12 / 2026</time></p>
+                    <h4 class="cert-name" dir="ltr">Academy Accreditation - Databricks Fundamentals</h4>
+                  </div>
+                </div>
+                <p class="cert-desc"><span class="db-en">Foundations of the Databricks Data Intelligence Platform, lakehouse architecture and data governance.</span><span class="db-ar">أساسيات منصة Databricks وهندسة البيانات باستخدام Lakehouse وحوكمة البيانات.</span></p>
+                <div class="cert-id-row">
+                  <span class="cert-id-label" data-i18n="cert-cred-id-lbl">Credential ID:</span>
+                  <code class="cert-id-code" dir="ltr" style="white-space:normal;overflow-wrap:anywhere;min-width:0">13c0a87e-dc54-4296-b57d-9da4185031ce</code>
+                </div>
+                <div class="cert-actions">
+                  <a class="button button-primary button-sm cert-btn verify-btn" href="https://credentials.databricks.com/13c0a87e-dc54-4296-b57d-9da4185031ce" target="_blank" rel="noopener noreferrer">
+                    <span data-i18n="cert-verify-btn">Verify Online</span>
+                    <span class="btn-arrow" aria-hidden="true">↗</span>
+                  </a>
+                </div>
+              </div>
+            </article>
             <!-- 1. HackerRank SQL (Basic) Card -->
             <article class="certificate-card cert-interactive" data-aos="fade-up" data-open-modal="cert-modal-sql-basic" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open HackerRank SQL (Basic) Certificate modal">
               <div class="cert-card-media">
