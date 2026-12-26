@@ -1875,6 +1875,24 @@ body.menu-open {
   position: relative;
 }
 
+/* Leave room for longer bilingual skill names in the data grid. */
+#panel-data .skill-item-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: 1fr auto;
+  gap: 10px 14px;
+  align-items: start;
+}
+#panel-data .skill-badge-tag {
+  grid-column: 2;
+  justify-self: start;
+  margin-inline-start: 0;
+  white-space: normal;
+}
+#panel-data .skill-item-content {
+  overflow-wrap: anywhere;
+}
+
 .skill-item-card:hover {
   transform: translateY(-3px);
   border-color: color-mix(in srgb, var(--cyan) 40%, var(--line));
