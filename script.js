@@ -150,7 +150,10 @@
     "hero-cta-work": "View My Work",
     "hero-cta-cv": "View CV",
     "bi-service": "Try the dashboard ↘",
-    "bi-featured": "Featured · Power BI dashboards from $25 ↗",
+    "bi-featured": "Power BI Dashboards ($25+)",
+    "bi-title": "Interactive Business Dashboards",
+    "bi-desc": "Turn your Excel files into a sales dashboard. Try the café demo to compare branches and see how reducing waste changes profit.",
+    "bi-order-label": "Review my order",
     "hero-cta-contact": "Contact Me",
     "hero-location": "<i>⌖</i> Cairo, Egypt",
     "hero-grad": "<i>◈</i> HNU • Class of 2028",
@@ -556,7 +559,10 @@
     "hero-cta-work": "استعرض أعمالي",
     "hero-cta-cv": "تحميل السيرة الذاتية",
     "bi-service": "جرّب الداشبورد ↙",
-    "bi-featured": "خدمة مميزة · لوحات Power BI تبدأ من ٢٥ دولار ↖",
+    "bi-featured": "لوحات Power BI (من ٢٥ دولار)",
+    "bi-title": "لوحات بيانات تفاعلية للأعمال",
+    "bi-desc": "حوّل ملفات إكسل للوحة مبيعات تفاعلية. جرّب مثال الكافيه وقارن الفروع وشوف تأثير تقليل الهالك على الربح.",
+    "bi-order-label": "راجع طلبك",
     "hero-cta-contact": "تواصل معي",
     "hero-location": "<i>⌖</i> القاهرة، مصر",
     "hero-grad": "<i>◈</i> جامعة حلوان الأهلية • دفعة ٢٠٢٨",
@@ -3110,58 +3116,30 @@
     // -------------------------------------------------------------
     const catTabs = servicesSection.querySelectorAll('.services-cat-tab');
     const stagePortfolio = servicesSection.querySelector('#stage-portfolio');
-    const stageData = servicesSection.querySelector('#stage-data');
-    const cardPortfolio = servicesSection.querySelector('#card-portfolio-config');
-    const cardData = servicesSection.querySelector('#card-data-config');
-
-    catTabs.forEach((tab) => {
-      tab.addEventListener('click', () => {
-        if (tab.classList.contains('active')) return;
-
-        catTabs.forEach((t) => {
-          t.classList.remove('active');
-          t.setAttribute('aria-selected', 'false');
+    const selectService = (selected) => {
+      if (selected.classList.contains('active')) return;
+      catTabs.forEach((tab) => {
+        const active = tab === selected;
+        const category = tab.dataset.category;
+        tab.classList.toggle('active', active);
+        tab.setAttribute('aria-selected', String(active));
+        const panels = servicesSection.querySelectorAll('#stage-' + category + ', #card-' + category + '-config');
+        panels.forEach((panel) => {
+          panel.classList.toggle('active', active);
+          panel.style.display = active ? 'block' : 'none';
+          if (active && typeof gsap !== 'undefined' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            gsap.fromTo(panel, { opacity: 0, y: 15 }, { opacity: 1, y: 0, duration: 0.4, overwrite: true });
+          }
         });
-        tab.classList.add('active');
-        tab.setAttribute('aria-selected', 'true');
-
-        const cat = tab.getAttribute('data-category');
-
-        if (cat === 'portfolio') {
-          if (stageData) stageData.style.display = 'none';
-          if (cardData) cardData.style.display = 'none';
-          if (stagePortfolio) {
-            stagePortfolio.style.display = 'block';
-            if (typeof window.fitFatmaPreviewToBox === 'function') {
-              window.fitFatmaPreviewToBox();
-            }
-            if (typeof gsap !== 'undefined') {
-              gsap.fromTo(stagePortfolio, { opacity: 0, y: 15 }, { opacity: 1, y: 0, duration: 0.4 });
-            }
-          }
-          if (cardPortfolio) {
-            cardPortfolio.style.display = 'block';
-            if (typeof gsap !== 'undefined') {
-              gsap.fromTo(cardPortfolio, { opacity: 0, y: 15 }, { opacity: 1, y: 0, duration: 0.4 });
-            }
-          }
-        } else if (cat === 'data') {
-          if (stagePortfolio) stagePortfolio.style.display = 'none';
-          if (cardPortfolio) cardPortfolio.style.display = 'none';
-          if (stageData) {
-            stageData.style.display = 'block';
-            if (typeof gsap !== 'undefined') {
-              gsap.fromTo(stageData, { opacity: 0, y: 15 }, { opacity: 1, y: 0, duration: 0.4 });
-            }
-          }
-          if (cardData) {
-            cardData.style.display = 'block';
-            if (typeof gsap !== 'undefined') {
-              gsap.fromTo(cardData, { opacity: 0, y: 15 }, { opacity: 1, y: 0, duration: 0.4 });
-            }
-          }
-        }
       });
+      if (selected.dataset.category === 'portfolio') window.fitFatmaPreviewToBox?.();
+      window.ScrollTrigger?.refresh();
+    };
+    catTabs.forEach(tab => tab.addEventListener('click', () => selectService(tab)));
+    const showBI = () => selectService(servicesSection.querySelector('#tab-bi-btn'));
+    document.querySelectorAll('a[href="#dashboard-studio"]').forEach(link => link.addEventListener('click', showBI, true));
+    window.addEventListener('hashchange', () => {
+      if (location.hash === '#dashboard-studio') showBI();
     });
 
     // -------------------------------------------------------------
@@ -3539,4 +3517,3 @@
     initInteractiveServicesConfigurator();
   }
 })();
-

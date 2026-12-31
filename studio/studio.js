@@ -1,10 +1,11 @@
 (() => {
   'use strict';
-  const host=document.getElementById('dashboard-studio');
+  const card=document.getElementById('card-bi-config');
+  const host=document.getElementById(card?'bi-preview':'dashboard-studio');
   if(!host || !window.cafeRows?.length) return;
   const base=new URL('.',document.currentScript.src).href;
   const root=host.attachShadow({mode:'open'});
-  root.innerHTML=`<link rel="stylesheet" href="${base}studio.css"><div id="hero"></div><dialog data-lenis-prevent aria-labelledby="appName"></dialog>`;
+  root.innerHTML=`<link rel="stylesheet" href="${base}studio.css?v=2"><div id="hero"></div><dialog data-lenis-prevent aria-labelledby="appName"></dialog>`;
   const $=sel=>root.querySelector(sel), dialog=$('dialog'), rows=window.cafeRows;
   const plans=['Basic','Pro','Premium'], price=[25,60,120], num=n=>Math.round(n).toLocaleString('en-US');
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
@@ -20,7 +21,7 @@
     back:'M20 12H4m7-7-7 7 7 7',download:'M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4'
   };
   const icon=id=>`<svg class="ic ${id}" viewBox="0 0 24 24" aria-hidden="true"><path d="${icons[id]}"/></svg>`;
-  let byProfit=false, tier=1, branch=-1, period=0, cut=15, view='dash', light=false, extra=false, page=0, running=false;
+  let byProfit=false, tier=card?0:1, branch=-1, period=0, cut=15, view='dash', light=false, extra=false, page=0, running=false;
   const sum=(a,k)=>a.reduce((s,r)=>s+r[k],0);
   const money=n=>`<bdi>${num(n)} ${t('EGP','ج.م')}</bdi>`;
   function setColors(){host.dataset.level=tier}
@@ -36,7 +37,21 @@
     const copy=t(['Monthly sales','Nasr City waste','Save at 15% less waste'],['مبيعات الشهر','هالك مدينة نصر','التوفير بتقليل الهالك ١٥٪']);
     return `<small>${copy[tier]}</small><strong>${money(values[tier])}</strong>`
   }
+  function updateCard(){
+    if(!card)return;
+    const total=price[tier]+(extra?5:0);
+    card.querySelector('#bi-total-price').textContent=total;
+    card.querySelector('#bi-plan').textContent='/ '+plans[tier];
+    card.querySelector('#bi-details').textContent=details();
+    card.querySelector('#bi-order-price').textContent='($'+total+')';
+    card.querySelector('#addon-bi-script-toggle').checked=extra;
+  }
+  if(card){
+    card.querySelector('#bi-order').onclick=()=>open('quote');
+    card.querySelector('#addon-bi-script-toggle').onchange=e=>{extra=e.target.checked;updateCard()};
+  }
   function hero(){
+    updateCard();
     setColors();
     host.dir=t('ltr','rtl');
     $('#hero').innerHTML=`<section class="display">
@@ -205,7 +220,7 @@
       <button data-do="close" aria-label="${t('Close','إغلاق')}">${icon('close')}</button></header>
       <div class="tools">${keys()}<div class="detail">${details()}</div></div>
       <div class="work">${view==='sheet'?sheet():view==='quote'?quote():dash()}</div>
-      <footer>${view==='dash'?`<button data-do="sheet">${icon('file')} ${t('Source data','المصدر')}</button><button class="primary" data-do="quote">${t('Build mine','اطلب الباقة')} · $${price[tier]} ${icon('arrow')}</button>`:`<button class="primary" data-do="dash">${icon('back')} ${t('Explore dashboard','جرّب اللوحة')}</button>`}</footer></div>`;
+      <footer>${view==='dash'?`<button data-do="sheet">${icon('file')} ${t('Source data','المصدر')}</button><button class="primary" data-do="quote">${t('Build mine','اطلب الباقة')} · $${price[tier]+(extra?5:0)} ${icon('arrow')}</button>`:`<button class="primary" data-do="dash">${icon('back')} ${t('Explore dashboard','جرّب اللوحة')}</button>`}</footer></div>`;
     if(view==='dash'){inspect();if(tier===2)simulate()}
     if(focus) $(focus)?.focus({preventScroll:true});
     dialog.scrollTop=focus?top:0;
@@ -229,7 +244,7 @@
     const btn=e.target.closest('button');
     if(!btn)return;
     if(btn.dataset.tier!=null){
-      tier=Number(btn.dataset.tier); setColors();
+      tier=Number(btn.dataset.tier); setColors();updateCard();
       root.querySelectorAll('[data-tier]').forEach(k=>k.setAttribute('aria-pressed',+k.dataset.tier===tier));
       $('#hero .detail').textContent=details();
       $('.readout').innerHTML=readout();
@@ -254,7 +269,7 @@
     if(id==='metric')byProfit=e.target.value==='profit';
     else if(id==='branch')branch=+e.target.value;
     else if(id==='period')period=+e.target.value;
-    else if(id==='extra')extra=e.target.checked;
+    else if(id==='extra'){extra=e.target.checked;updateCard()}
     else return;
     render('#'+id)
   });
