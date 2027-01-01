@@ -335,3 +335,26 @@ dialog article.model{background:linear-gradient(155deg,color-mix(in srgb,var(--a
  .forecast{max-height:195px}
  dialog .work{padding-bottom:4px}
 }
+
+/* Keep the plan selector stationary when dashboards have different heights. */
+@media(min-width:741px){
+  dialog:not(.full){margin: max(2dvh, (100dvh - 950px)/2) auto 0}
+}
+.keys{position:relative}
+.selector-glint{pointer-events:none;position:absolute;border-radius:10px;z-index:1;border:1px solid var(--accent);box-shadow:0 0 15px color-mix(in srgb,var(--accent) 35%,transparent),inset 0 0 16px color-mix(in srgb,var(--accent) 20%,transparent)}
+dialog .keys{overflow:hidden}
+dialog .keys button{transition:background-color .16s,color .16s}
+dialog .keys strong{display:inline-block}
+.tier-fx{position:absolute;inset:0;overflow:hidden;pointer-events:none;display:flex;align-items:end;justify-content:center;gap:3%;mask-image:radial-gradient(ellipse,black 56%,transparent 78%)}
+.tier-layer{color:var(--accent);pointer-events:none}
+:host([data-level="0"]) .tier-layer{width:4%;height:42%;margin-bottom:21%;border-top:2px solid currentColor;border-radius:3px;background:linear-gradient(to bottom,#b6ddff6b,transparent);transform-origin:bottom}
+:host([data-level="0"]) .tier-layer:nth-child(2n){height:28%}
+:host([data-level="0"]) .tier-layer:nth-child(3n){height:58%}
+:host([data-level="1"]) .tier-layer{position:absolute;width:84%;height:2px;left:8%;background:linear-gradient(90deg,transparent,#d5fffc,transparent);box-shadow:0 0 18px currentColor}
+:host([data-level="1"]) .tier-layer:before{content:"";position:absolute;inset:0 0 auto;height:62px;background:linear-gradient(#6efce850,transparent)}
+:host([data-level="2"]) .tier-layer{position:absolute;width:83%;left:8.5%;aspect-ratio:1;top:14%;border:2px solid currentColor;box-shadow:0 0 16px #ffcb5788,inset 0 0 22px #ffd98055;border-radius:50%}
+@media(prefers-reduced-motion:reduce){.selector-glint,.tier-fx{display:none}}
+dialog .keys button[aria-pressed=true],dialog .keys button:hover{transform:none}
+dialog .keys button:active{transform:translateY(1px)}
+dialog{scrollbar-gutter:stable both-edges}
+@media(max-width:740px){dialog{scrollbar-gutter:auto}}

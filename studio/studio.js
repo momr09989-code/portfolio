@@ -5,7 +5,7 @@
   if(!host || !window.cafeRows?.length) return;
   const base=new URL('.',document.currentScript.src).href;
   const root=host.attachShadow({mode:'open'});
-  root.innerHTML=`<link rel="stylesheet" href="${base}studio.css?v=3"><div id="hero"></div><dialog data-lenis-prevent aria-labelledby="appName"></dialog>`;
+  root.innerHTML=`<link rel="stylesheet" href="${base}studio.css?v=4"><div id="hero"></div><dialog data-lenis-prevent aria-labelledby="appName"></dialog>`;
   const $=sel=>root.querySelector(sel), dialog=$('dialog'), rows=window.cafeRows;
   const plans=['Basic','Pro','Premium'], price=[25,60,120], num=n=>Math.round(n).toLocaleString('en-US');
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
@@ -51,6 +51,7 @@
     card.querySelector('#addon-bi-script-toggle').onchange=e=>{extra=e.target.checked;updateCard()};
   }
   function hero(){
+    finishMotion();
     updateCard();
     setColors();
     host.dir=t('ltr','rtl');
@@ -302,6 +303,7 @@
       </article>`
   }
   function render(focus){
+    finishMotion();
     const top=dialog.scrollTop;
     dialog.classList.toggle('light',light);
     dialog.dataset.plan=plans[tier];
@@ -324,12 +326,156 @@
     $('[data-do="close"]').focus({preventScroll:true});
     dialog.scrollTop=0;
   }
+  // There is only one tier transition, including when switching rapidly.
+  let transition;
+  function finishMotion(){
+    const active=transition;
+    transition=null;
+    if(!active)return;
+    active.ctx.revert();
+    active.overlays.forEach(node=>node.remove());
+  }
+  motion.addEventListener('change',finishMotion);
+  dialog.addEventListener('close',finishMotion);
+
+  function playMotion(build){
+    finishMotion();
+    const gs=window.gsap;
+    if(motion.matches||!gs?.context)return;
+    const active={overlays:[]};
+    const overlay=(parent,cls)=>{
+      const node=document.createElement('div');
+      node.className=cls;
+      node.setAttribute('aria-hidden','true');
+      parent.append(node);
+      active.overlays.push(node);
+      return node;
+    };
+    active.ctx=gs.context(()=>{
+      const tl=gs.timeline({defaults:{ease:'power3.out'},onComplete:()=>{
+        if(transition===active)finishMotion()
+      }});
+      build(tl,overlay);
+    });
+    transition=active;
+  }
+
+  function previewMotion(tl,overlay,dir){
+    const scene=$('.scene');
+    const fx=overlay(scene,'tier-fx');
+    const layer=()=>overlay(fx,'tier-layer');
+    tl.from($('.readout'),{rotationX:-68*dir,y:15,opacity:0,transformPerspective:460,duration:.48},.11)
+      .from($('.ticket'),{x:-dir*19,y:7,opacity:.52,duration:.48},.06);
+    if(card)tl.from(card.querySelector('.pricing-val'),{rotationX:-55*dir,transformPerspective:360,y:8,opacity:.25,duration:.39},0);
+    if(tier===0){
+      const bars=Array.from({length:11},layer);
+      tl.fromTo(bars,{scaleY:0,opacity:0},{scaleY:1,opacity:.8,stagger:.022,duration:.23},0)
+        .to(bars,{opacity:0,y:-32,stagger:.021,duration:.26},.26);
+    }else if(tier===1){
+      const beam=layer();
+      tl.fromTo(beam,{top:dir>0?'85%':'15%',opacity:0},{opacity:1,top:'50%',ease:'power2.in',duration:.32},0)
+        .to(beam,{top:dir>0?'15%':'85%',opacity:0,duration:.44},.32);
+    }else{
+      const orbits=Array.from({length:3},layer);
+      tl.fromTo(orbits,{rotationX:64,scale:.46,opacity:0,y:60},{scale:.95,opacity:.85,y:0,duration:.31,stagger:.09},0)
+        .to(orbits,{y:-90,scale:1.23,opacity:0,duration:.48,stagger:.09},.31);
+    }
+  }
+
   function animateWork(){
-    if(motion.matches)return;
-    const panel=dialog.open?$('.work'):$('.art');
-    if(dialog.open && view==='dash')dialog.scrollTop=0;
-    panel.animate([{opacity:.48,transform:'perspective(900px) translateY(12px) rotateX(8deg) scale(.965)'},{opacity:1,transform:'perspective(900px) translateY(-2px) rotateX(0deg) scale(1.005)'},{transform:'none'}],{duration:460,easing:'ease-out'});
-    if(dialog.open)root.querySelectorAll('article').forEach((el,i)=>el.animate([{transform:'translateY(14px)',opacity:.4},{transform:'none',opacity:1}],{duration:300,delay:i*30,fill:'backwards'}))
+    if(dialog.open&&view==='dash')dialog.scrollTop=0;
+    playMotion(tl=>tl.from($('.work'),{opacity:.35,y:10,duration:.28},0));
+  }
+
+  function selectTier(next){
+    if(next===tier && view!=='sheet')return;
+    finishMotion();
+    const previous=tier;
+    const dir=(next>previous?1:-1)*(host.dir==='rtl'?-1:1);
+    const inside=dialog.open;
+    const previousColor=getComputedStyle(dialog).backgroundColor;
+    const previousHeight=dialog.offsetHeight;
+    tier=next;
+    light=tier===0;
+    expanded=false;
+    setColors();updateCard();
+    root.querySelectorAll('#hero [data-tier]').forEach(k=>k.setAttribute('aria-pressed',+k.dataset.tier===tier));
+    $('#hero .detail').textContent=details();
+    $('.readout').innerHTML=readout();
+    root.querySelectorAll('.stages span').forEach((s,i)=>s.classList.toggle('on',i===tier));
+    if(inside){
+      if(view==='sheet')view='dash';
+      render('[data-tier="'+tier+'"]');
+      dialog.scrollTop=0;
+    }
+    playMotion((tl,overlay)=>{
+      const keys=$(inside?'dialog .keys':'#hero .keys');
+      const button=keys.children[tier];
+      const old=keys.children[previous];
+      const glint=overlay(keys,'selector-glint');
+      Object.assign(glint.style,{left:button.offsetLeft+'px',top:button.offsetTop+'px',width:button.offsetWidth+'px',height:button.offsetHeight+'px'});
+      tl.fromTo(glint,{x:old.offsetLeft-button.offsetLeft,opacity:.9},{x:0,duration:.34},0)
+        .to(glint,{opacity:0,scale:1.05,duration:.24},.29)
+        .from(button.querySelector('strong'),{y:3,scale:.91,duration:.37,ease:'back.out(2)'},.05);
+      if(!inside)return previewMotion(tl,overlay,dir);
+      const work=$('.work');
+      const newHeight=dialog.offsetHeight;
+      if(!dialog.classList.contains('full') && innerWidth>740 && previousHeight!==newHeight){
+        tl.fromTo(dialog,{height:previousHeight},{height:newHeight,duration:.36},0);
+      }
+      tl.from(dialog,{backgroundColor:previousColor,duration:.32},0);
+      if(view!=='dash'){
+        tl.from(work,{x:dir*18,opacity:0,duration:.36},0);
+        return;
+      }
+      tl.from(work.querySelector('.filters h2'),{x:dir*16,opacity:0,duration:.31},0);
+      if(tier===0){
+        tl.from(work.querySelectorAll('.metrics>div'),{y:-13,opacity:0,duration:.29,stagger:.038},0)
+          .from(work.querySelectorAll('.trend,.mix'),{y:18,opacity:0,duration:.38,stagger:.06},.03);
+      }else if(tier===1){
+        tl.from(work.querySelectorAll('.metrics>div'),{x:dir*24,y:7,opacity:0,duration:.32,stagger:.043},0)
+          .from(work.querySelector('.trend'),{x:dir*18,opacity:0,duration:.36},.04)
+          .from(work.querySelector('.target'),{scale:.92,opacity:0,duration:.46,ease:'back.out(1.4)'},.1)
+          .from(work.querySelector('.dial'),{clipPath:'inset(0% 100% 0% 0%)',duration:.47},.18);
+      }else{
+        tl.from(work.querySelector('.model'),{x:-dir*24,rotationY:dir*14,transformPerspective:750,opacity:0,duration:.46},0)
+          .from(work.querySelectorAll('.outlook,.impact'),{y:22,scale:.974,opacity:0,duration:.45,stagger:.065},.04)
+          .from(work.querySelector('.balance'),{y:10,opacity:0,duration:.4},.21);
+      }
+      revealCharts(tl,work,tier,dir);
+    })
+  }
+  function revealCharts(tl,work,plan,dir){
+    const q=s=>work.querySelector(s);
+    const many=s=>Array.from(work.querySelectorAll(s)).filter(el=>!el.closest('details:not([open])'));
+    const order=dir>0?'start':'end';
+    const trace=(line,at,duration,ease)=>{
+      const length=line.getTotalLength()+1;
+      tl.fromTo(line,{strokeDasharray:length+' '+length,strokeDashoffset:length},
+        {strokeDashoffset:0,duration,ease},at);
+    };
+    if(plan===0){
+      tl.from(many('rect.column'),{scaleY:0,opacity:0,transformOrigin:'50% 100%',duration:.45,ease:'expo.out',stagger:{amount:.24,from:order}},.03)
+        .from(q('.ring'),{rotation:-36*dir,opacity:0,scale:.86,duration:.54,ease:'back.out(1.35)'},.1);
+    }else if(plan===1){
+      trace(q('.plot polyline'),.03,.52,'power3.out');
+      const sparks=many('.spark polyline');
+      if(dir<0)sparks.reverse();
+      sparks.forEach((el,i)=>trace(el,.16+i*.05,.42,'power2.out'));
+      tl.from(many('.plot circle,.plot polygon,.spark polygon'),{opacity:0,duration:.34},.22)
+        .from(many('.ledger tbody tr'),{opacity:0,y:10*dir,stagger:{amount:.18,from:order},duration:.36},.2);
+    }else{
+      const [actual,projected]=many('.forecast polyline');
+      trace(actual,.03,.42,'power2.inOut');
+      // Wipe across the forecast's own bounds without altering its dash pattern.
+      tl.fromTo(projected,{clipPath:'inset(-8% 100% -8% -2%) fill-box'},
+        {clipPath:'inset(-8% -2% -8% -2%) fill-box',duration:.46,ease:'power2.out'},.36)
+        .from(q('.forecast polygon'),{opacity:0,duration:.34},.17)
+        .from(many('.forecast circle'),{opacity:0,duration:.14,stagger:.32},.34);
+      const origin=host.dir==='rtl'?'100% 50%':'0% 50%';
+      tl.from(q('#actualBar'),{scaleX:0,transformOrigin:origin,duration:.42,ease:'expo.out'},.14)
+        .from(q('#newBar'),{scaleX:0,transformOrigin:origin,duration:.52,ease:'back.out(1.45)'},.28);
+    }
   }
   root.addEventListener('click',e=>{
     if(running)return;
@@ -340,19 +486,14 @@
       render();$('#branch').focus({preventScroll:true});animateWork();if(tier===2) $('.more').scrollIntoView({block:'nearest'});return
     }
     if(btn.dataset.do==='reset'){
+      finishMotion();
       $('#cut').value=0;$('#growth').value=0;simulate();return
     }
     if(btn.dataset.tier!=null){
-      if(tier!==Number(btn.dataset.tier)){light=Number(btn.dataset.tier)===0;expanded=false;}
-      tier=Number(btn.dataset.tier); setColors();updateCard();
-      root.querySelectorAll('[data-tier]').forEach(k=>k.setAttribute('aria-pressed',+k.dataset.tier===tier));
-      $('#hero .detail').textContent=details();
-      $('.readout').innerHTML=readout();
-      if(!motion.matches)$('.readout').animate([{transform:'translateY(8px) rotateX(70deg)',opacity:.3},{transform:'none',opacity:1}],360);
-      root.querySelectorAll('.stages span').forEach((s,i)=>s.classList.toggle('on',i===tier));
-      if(dialog.open){if(view==='sheet')view='dash';render('[data-tier="'+tier+'"]')}
-      animateWork();return
+      selectTier(Number(btn.dataset.tier));
+      return;
     }
+    finishMotion();
     const action=btn.dataset.do;
     switch(action){
       case 'transform':transform();break;
@@ -382,7 +523,7 @@
   });
   root.addEventListener('input',e=>{
     if(e.target.id==='day')inspect();
-    if(e.target.id==='cut'||e.target.id==='growth')simulate()
+    if(e.target.id==='cut'||e.target.id==='growth'){finishMotion();simulate()}
   });
   hero();
   new IntersectionObserver(entries=>{for(const entry of entries)host.classList.toggle('offscreen',!entry.isIntersecting)}).observe(host);
