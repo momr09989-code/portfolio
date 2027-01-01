@@ -495,6 +495,13 @@
     "form-message-lbl": "Message",
     "form-message-ph": "Tell me a little about your project...",
     "form-submit-btn": "Send message",
+    "form-sending": "Sending…",
+    "form-sent": "Message sent. Thanks for getting in touch!",
+    "form-failed": "We couldn't confirm delivery.",
+    "form-retry": "Your message is still here. Try again or open a draft below and press Send.",
+    "form-gmail": "Open Gmail ↗",
+    "form-mail": "Open email app ↗",
+    "form-blank": "Please enter more than spaces.",
     "footer-direct-label": "Direct Contact",
     "footer-wa": "WhatsApp ↗",
     "footer-freelance-label": "Freelance:",
@@ -904,6 +911,13 @@
     "form-message-lbl": "الرسالة",
     "form-message-ph": "اكتب تفاصيل مشروعك أو استفسارك هنا...",
     "form-submit-btn": "إرسال الرسالة",
+    "form-sending": "جاري الإرسال…",
+    "form-sent": "تم إرسال رسالتك. شكرًا لتواصلك!",
+    "form-failed": "تعذّر تأكيد الإرسال.",
+    "form-retry": "رسالتك لسه موجودة. جرّب تاني أو افتح المسودة من هنا واضغط إرسال.",
+    "form-gmail": "افتح Gmail ↗",
+    "form-mail": "افتح تطبيق البريد ↗",
+    "form-blank": "اكتب محتوى في الخانة دي بدل المسافات.",
     "footer-direct-label": "التواصل المباشر",
     "footer-wa": "واتساب ↖",
     "footer-freelance-label": "العمل الحر:",
@@ -1361,130 +1375,70 @@
 
   const form = document.getElementById('contact-form');
   if (form) {
-    const status = form.querySelector('.form-status');
     const submitBtn = form.querySelector('button[type="submit"]');
-    const originalBtnContent = submitBtn ? submitBtn.innerHTML : 'Send message ↗';
+    const fields = form.querySelectorAll('[required]');
+    const alerts = form.querySelectorAll('.form-status-alert');
+    const showStatus = (state) => {
+      if (state !== 'error') {
+        form.querySelectorAll('.draft-links a').forEach(link => link.removeAttribute('href'));
+      }
+      alerts.forEach(alert => {
+        alert.hidden = !alert.classList.contains('form-status-' + state);
+      });
+    };
+
+    form.addEventListener('input', (event) => {
+      event.target.setCustomValidity('');
+      if (!submitBtn.disabled) showStatus(null);
+    });
+
+    // Only prepare a draft on failure. The visitor chooses whether to open it.
+    const prepareDraft = (data) => {
+      const to = document.querySelector('.contact-direct a[href^="mailto:"]').href.slice(7);
+      const subject = data.get('subject');
+      const body = data.get('message') + '\n\n' + data.get('name') + ' <' + data.get('email') + '>';
+      const params = new URLSearchParams({ view: 'cm', fs: '1', to, su: subject, body });
+      form.querySelector('[data-i18n="form-gmail"]').href = 'https://mail.google.com/mail/?' + params;
+      form.querySelector('[data-i18n="form-mail"]').href =
+        'mailto:' + to + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    };
 
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
-
-      // Honeypot spam protection check
-      const honeypot = form.querySelector('input[name="_honey"]');
-      if (honeypot && honeypot.value) {
-        return; // Silent discard for bot spam
+      if (submitBtn.disabled || form.elements.botcheck.checked) return;
+      for (const field of fields) {
+        field.value = field.value.trim();
+        if (!field.value) {
+          field.setCustomValidity(i18n[document.documentElement.lang === 'ar' ? 'ar' : 'en']['form-blank']);
+          field.reportValidity();
+          return;
+        }
       }
-
-      if (!form.checkValidity()) {
-        status.innerHTML = `
-          <div class="form-status-alert form-status-error">
-            <span class="status-icon" aria-hidden="true">⚠</span>
-            <div class="status-content">
-              <strong>Incomplete form</strong>
-              <p>Please complete all fields with a valid email address.</p>
-            </div>
-          </div>`;
-        form.reportValidity();
-        return;
-      }
-
-      const formData = new FormData(form);
-      const name = formData.get('name')?.trim() || '';
-      const email = formData.get('email')?.trim() || '';
-      const subject = formData.get('subject')?.trim() || 'Portfolio Contact';
-      const message = formData.get('message')?.trim() || '';
-      const web3Key = formData.get('access_key')?.trim();
-
-      // UI: Loading state
-      if (submitBtn) {
-        submitBtn.disabled = true;
-        submitBtn.classList.add('is-submitting');
-        submitBtn.innerHTML = '<span class="status-spinner" aria-hidden="true"></span> <span class="btn-text">Sending message…</span>';
-      }
-      status.innerHTML = `
-        <div class="form-status-alert form-status-loading">
-          <span class="status-spinner" aria-hidden="true"></span>
-          <div class="status-content">Forwarding your message to momr09989@gmail.com…</div>
-        </div>`;
-
-      // Determine backend endpoint:
-      // Uses Web3Forms if an access key is provided; otherwise routes via FormSubmit.co
-      const endpoint = web3Key
-        ? 'https://api.web3forms.com/submit'
-        : 'https://formsubmit.co/ajax/momr09989@gmail.com';
-
-      const payload = web3Key
-        ? {
-            access_key: web3Key,
-            name,
-            email,
-            subject: `Portfolio Message: ${subject} (from ${name})`,
-            message,
-            from_name: name,
-          }
-        : {
-            name,
-            email,
-            subject: `Portfolio Message: ${subject} (from ${name})`,
-            message,
-            _subject: `Portfolio Message: ${subject} (from ${name})`,
-            _template: 'table',
-            _captcha: 'false',
-          };
-
+      const data = new FormData(form);
+      submitBtn.disabled = true;
+      fields.forEach(field => { field.readOnly = true; });
+      showStatus('loading');
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 15000);
       try {
-        const response = await fetch(endpoint, {
+        const response = await fetch(form.action, {
           method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Accept': 'application/json'
-          },
-          body: JSON.stringify(payload)
+          headers: { Accept: 'application/json' },
+          body: data,
+          signal: controller.signal
         });
-
-        const data = await response.json().catch(() => ({}));
-
-        if (response.ok && (data.success === 'true' || data.success === true || response.status === 200)) {
-          // Check for FormSubmit one-time email confirmation notification
-          if (data.message && typeof data.message === 'string' && data.message.toLowerCase().includes('activation')) {
-            status.innerHTML = `
-              <div class="form-status-alert form-status-success">
-                <span class="status-icon" aria-hidden="true">✉</span>
-                <div class="status-content">
-                  <strong>Message Sent! One-Time Activation Notice</strong>
-                  <p>FormSubmit sent a confirmation email to <code>momr09989@gmail.com</code>. Click "Activate Form" once to enable continuous instant forwards!</p>
-                </div>
-              </div>`;
-          } else {
-            status.innerHTML = `
-              <div class="form-status-alert form-status-success">
-                <span class="status-icon" aria-hidden="true">✔</span>
-                <div class="status-content">
-                  <strong>Message Sent Successfully!</strong>
-                  <p>Thank you for reaching out, ${name || 'there'}! Your message has been forwarded to momr09989@gmail.com. I will get back to you shortly.</p>
-                </div>
-              </div>`;
-          }
-          form.reset();
-        } else {
-          throw new Error(data.message || 'Submission failed');
+        if (!response.ok || (await response.json()).success !== true) {
+          throw new Error('Unconfirmed form submission');
         }
-      } catch (err) {
-        console.warn('Backend submission note:', err);
-        const mailtoUrl = `mailto:momr09989@gmail.com?subject=${encodeURIComponent(subject + ' — Portfolio enquiry from ' + name)}&body=${encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\n\n' + message)}`;
-        status.innerHTML = `
-          <div class="form-status-alert form-status-error">
-            <span class="status-icon" aria-hidden="true">⚠</span>
-            <div class="status-content">
-              <strong>Could not complete automated submission.</strong>
-              <p>You can also send directly via email: <a href="${mailtoUrl}" style="color:var(--accent-primary);text-decoration:underline;">Click here to open your email client ↗</a></p>
-            </div>
-          </div>`;
+        form.reset();
+        showStatus('success');
+      } catch {
+        prepareDraft(data);
+        showStatus('error');
       } finally {
-        if (submitBtn) {
-          submitBtn.disabled = false;
-          submitBtn.classList.remove('is-submitting');
-          submitBtn.innerHTML = originalBtnContent;
-        }
+        clearTimeout(timeout);
+        fields.forEach(field => { field.readOnly = false; });
+        submitBtn.disabled = false;
       }
     });
   }
