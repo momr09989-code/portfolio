@@ -149,7 +149,6 @@
     "hero-usp": "I help growing businesses unlock actionable insights from their data and secure their systems through data-driven analysis and strong security fundamentals.",
     "hero-cta-work": "View My Work",
     "hero-cta-cv": "View CV",
-    "bi-service": "Try the dashboard ↘",
     "bi-featured": "Power BI Dashboards ($25+)",
     "bi-title": "Interactive Business Dashboards",
     "bi-desc": "Turn your Excel files into a sales dashboard. Try the café demo to compare branches and see how reducing waste changes profit.",
@@ -558,7 +557,6 @@
     "hero-usp": "أساعد الشركات والمؤسسات على استخراج رؤى دقيقة من بياناتهم وتأمين أنظمتهم من خلال تحليل بيانات متقدم وأسس أمان متينة.",
     "hero-cta-work": "استعرض أعمالي",
     "hero-cta-cv": "تحميل السيرة الذاتية",
-    "bi-service": "جرّب الداشبورد ↙",
     "bi-featured": "لوحات Power BI (من ٢٥ دولار)",
     "bi-title": "لوحات بيانات تفاعلية للأعمال",
     "bi-desc": "حوّل ملفات إكسل للوحة مبيعات تفاعلية. جرّب مثال الكافيه وقارن الفروع وشوف تأثير تقليل الهالك على الربح.",
@@ -3137,7 +3135,6 @@
     };
     catTabs.forEach(tab => tab.addEventListener('click', () => selectService(tab)));
     const showBI = () => selectService(servicesSection.querySelector('#tab-bi-btn'));
-    document.querySelectorAll('a[href="#dashboard-studio"]').forEach(link => link.addEventListener('click', showBI, true));
     window.addEventListener('hashchange', () => {
       if (location.hash === '#dashboard-studio') showBI();
     });

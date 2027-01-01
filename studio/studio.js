@@ -5,7 +5,7 @@
   if(!host || !window.cafeRows?.length) return;
   const base=new URL('.',document.currentScript.src).href;
   const root=host.attachShadow({mode:'open'});
-  root.innerHTML=`<link rel="stylesheet" href="${base}studio.css?v=2"><div id="hero"></div><dialog data-lenis-prevent aria-labelledby="appName"></dialog>`;
+  root.innerHTML=`<link rel="stylesheet" href="${base}studio.css?v=3"><div id="hero"></div><dialog data-lenis-prevent aria-labelledby="appName"></dialog>`;
   const $=sel=>root.querySelector(sel), dialog=$('dialog'), rows=window.cafeRows;
   const plans=['Basic','Pro','Premium'], price=[25,60,120], num=n=>Math.round(n).toLocaleString('en-US');
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
@@ -21,7 +21,7 @@
     back:'M20 12H4m7-7-7 7 7 7',download:'M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4'
   };
   const icon=id=>`<svg class="ic ${id}" viewBox="0 0 24 24" aria-hidden="true"><path d="${icons[id]}"/></svg>`;
-  let byProfit=false, tier=card?0:1, branch=-1, period=0, cut=15, view='dash', light=false, extra=false, page=0, running=false;
+  let byProfit=false, tier=card?0:1, branch=-1, period=0, cut=15, view='dash', light=tier===0, extra=false, page=0, running=false;
   const sum=(a,k)=>a.reduce((s,r)=>s+r[k],0);
   const money=n=>`<bdi>${num(n)} ${t('EGP','ج.م')}</bdi>`;
   function setColors(){host.dataset.level=tier}
@@ -116,73 +116,164 @@
   function scope(){
     return rows.filter(r=>(tier===0||branch<0||r.branch===branch)&&(!period||r.day>31-period))
   }
+  // Keep each tier on the same invoice set so comparisons reconcile.
+  const pct=(part,total)=>total?(100*part/total).toFixed(1)+'%':'—';
+  const days=()=>period||31;
+  const series=a=>Array.from({length:days()},(_,i)=>a.filter(r=>r.day===32-days()+i));
+  function summary(a){
+    const sales=sum(a,'revenue'),net=sum(a,'profit'),waste=sum(a,'waste');
+    return {sales,net,waste,margin:pct(net,sales),orders:a.length,avg:sales/(a.length||1)}
+  }
+  function spark(values){
+    const low=Math.min(...values),range=Math.max(...values)-low||1;
+    const points=values.map((v,i)=>[2+i*94/(values.length-1),27-(v-low)*23/range].join(','));
+    return `<svg class="spark" viewBox="0 0 99 31" aria-hidden="true"><polygon points="2,31 ${points.join(' ')} 96,31" fill="currentColor" opacity=".10"/><polyline points="${points.join(' ')}" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill="none"/></svg>`
+  }
+  function metrics(a){
+    const totals=summary(a),daily=series(a).map(summary);
+    const labels=t(['Revenue','Net profit','Orders','Avg. order'],['الإيراد','صافي الربح','الطلبات','متوسط الطلب']);
+    return `<div class="metrics">${['sales','net','orders','avg'].map((key,i)=>`<div>
+      <small>${labels[i]}</small><strong dir="ltr">${num(totals[key])}</strong>
+      ${tier?spark(daily.map(d=>d[key])):''}
+    </div>`).join('')}</div>`
+  }
   function chart(a){
-    const first=period?32-period:1;
-    const daily=Array.from({length:32-first},(_,i)=>sum(a.filter(r=>r.day===first+i),'revenue'));
+    const first=32-days(),daily=series(a).map(r=>sum(r,'revenue'));
     const max=Math.ceil(Math.max(...daily)/1000)*1000||1000;
-    const x=i=>45+i*570/(daily.length-1), y=v=>152-v*134/max;
+    const x=i=>45+i*570/(daily.length-1),y=v=>168-v*148/max;
     const pts=daily.map((v,i)=>[x(i),y(v)].join(',')).join(' ');
     const peak=daily.indexOf(Math.max(...daily));
-    return `<article class="trend"><div class="row"><h3>${t('Daily revenue','الإيراد اليومي')}</h3><output id="amount" dir="ltr"></output></div>
-      <svg class="plot" dir="ltr" viewBox="0 0 640 184" role="img" aria-label="${t('Revenue per day, EGP','الإيرادات اليومية بالجنيه')}">
-      <defs><linearGradient id="shade" x2="0" y2="1"><stop stop-color="currentColor" stop-opacity=".36"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs>
-      ${[0,.5,1].map(f=>`<path d="M45 ${y(max*f)}H615" stroke="var(--line)" stroke-dasharray="5 4"/><text x="0" y="${y(max*f)+5}">${max*f/1000}k</text>`).join('')}
-      <polygon points="45,152 ${pts} 615,152" fill="url(#shade)"/>
-      <polyline fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round" points="${pts}"/>
-      ${daily.map((v,i)=>`${i%Math.ceil((daily.length-1)/5)===0||i===daily.length-1?`<text x="${x(i)}" y="178" text-anchor="middle">${first+i}</text>`:''}<circle cx="${x(i)}" cy="${y(v)}" r="3" fill="currentColor"/>`).join('')}
-      <g id="marker"><line y1="0" y2="152" stroke="currentColor" stroke-dasharray="3 3"/><circle r="6" stroke="var(--panel)" stroke-width="2" fill="currentColor"/></g></svg>
-      <input dir="ltr" aria-label="${t('Day of March','اليوم من مارس')}" id="day" type="range" min="${first}" max="31" value="${first+peak}" data-max="${max}">
-    </article>`
+    const bw=Math.min(34,340/daily.length);
+    const target=64000*(branch<0?3:1)/31;
+    return `<article class="trend"><div class="row"><h3>${t('Daily revenue','الإيراد اليومي')}</h3><output id="amount"></output></div>
+      <div class="plotbox" dir="ltr"><svg class="plot" viewBox="0 0 660 200" role="img" aria-label="${t('Daily sales in EGP','المبيعات اليومية بالجنيه')}">
+      <defs><linearGradient id="shade" x2="0" y2="1"><stop stop-color="currentColor" stop-opacity=".32"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs>
+      ${[0,.25,.5,.75,1].map(f=>`<path d="M38 ${y(max*f)}H640" stroke="var(--line)" stroke-dasharray="4 5"/><text x="0" y="${y(max*f)+5}">${max*f/1000}k</text>`).join('')}
+      ${tier?`<polygon points="45,168 ${pts} 615,168" fill="url(#shade)"/>
+      <polyline fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" points="${pts}"/>
+      <path d="M40 ${y(target)}H638" stroke="var(--target)" stroke-dasharray="6 5" stroke-width="1.5"/>`:''}
+      ${daily.map((v,i)=>`${i%Math.ceil((days()-1)/5)===0||i===days()-1?`<text x="${x(i)}" y="194" text-anchor="middle">${first+i}</text>`:''}${tier?`<circle cx="${x(i)}" cy="${y(v)}" r="2.5" fill="currentColor"/>`:`<rect class="column" x="${x(i)-bw/2}" y="${y(v)}" width="${bw}" height="${168-y(v)}" rx="3" fill="currentColor"/>`}`).join('')}
+      <g id="marker"><line y1="0" y2="168" stroke="currentColor" stroke-dasharray="3 3"/><circle r="6" stroke="var(--panel)" stroke-width="2" fill="currentColor"/></g></svg>
+      <input aria-label="${t('Day of March','اليوم من مارس')}" id="day" type="range" min="${first}" max="31" value="${first+peak}" data-max="${max}"></div>
+      <small class="caption">${tier?`<i></i> ${t('Daily target','الهدف اليومي')} · ${money(target)}`:t('Select a bar to inspect a day in March.','اختار عمود لعرض مبيعات اليوم.')}</small></article>`
   }
   function inspect(){
     const el=$('#day'),day=+el.value,value=sum(scope().filter(r=>r.day===day),'revenue');
     const x=45+(day-el.min)*570/(31-el.min);
     $('#marker').setAttribute('transform',`translate(${x} 0)`);
-    $('#marker circle').setAttribute('cy',152-value*134/el.dataset.max);
+    $('#marker circle').setAttribute('cy',168-value*148/el.dataset.max);
+    root.querySelectorAll('.column').forEach((bar,i)=>bar.classList.toggle('picked',day===i+Number(el.min)));
     $('#amount').textContent=t('Mar '+day,day+' مارس')+' · '+num(value)+' '+t('EGP','ج.م');
     el.setAttribute('aria-valuetext',$('#amount').textContent)
   }
-  function rank(a){
-    const comparison=tier>0&&branch===-1;
-    const labels=comparison?branches():products();
-    const metric=comparison&&byProfit?'profit':'revenue';
-    const list=labels.map((name,i)=>{
-      const group=a.filter(r=>r[comparison?'branch':'product']===i);
-      return {name,v:sum(group,metric),w:sum(group,'waste'),i}
-    }).sort((l,r)=>r.v-l.v);
-    const target=(byProfit?14080:64000)*(period||31)/31;
-    const max=comparison?Math.max(target,list[0].v):list[0].v;
-    return `<article class="rank"><div class="row"><h3>${comparison?t('Branches','الفروع'):t('Top products','أعلى المنتجات مبيعًا')}</h3>${comparison?`<select id="metric" aria-label="${t('Rank branches by','رتّب الفروع حسب')}"><option value="revenue">${t('Revenue','الإيراد')}</option><option value="profit" ${byProfit?'selected':''}>${t('Profit','الربح')}</option></select>`:`<small>${t('EGP','ج.م')}</small>`}</div>
-      ${list.slice(0,3).map(d=>`<div class="row"><span>${d.name}</span><b>${num(d.v)}</b></div><div class="bar"><span style="width:${100*d.v/max}%"></span>${comparison?`<u style="left:${100*target/max}%"></u>`:''}</div>`).join('')}
-      <small>${comparison?t('┃ Target per branch ','┃ هدف كل فرع ')+num(target):t('Ranked by revenue','حسب إجمالي الإيرادات')}</small>
-    </article>`
+  function mix(a){
+    const sales=sum(a,'revenue'),list=products().map((name,i)=>({name,sales:sum(a.filter(r=>r.product===i),'revenue'),i})).sort((l,r)=>r.sales-l.sales);
+    let offset=0;
+    const segments=list.map(d=>{
+      const start=offset;offset+=360*d.sales/sales;
+      return `var(--mix${d.i}) ${start}deg ${offset-.9}deg, var(--panel) ${offset-.9}deg ${offset}deg`
+    });
+    return `<article class="mix"><div class="row"><h3>${t('Sales by product','المبيعات حسب الصنف')}</h3><small>${t('Margin','الهامش')} <bdi>${summary(a).margin}</bdi></small></div>
+      <div class="distribution"><div class="ring" style="background:conic-gradient(${segments.join(',')})"><div><strong>${num(sales)}</strong><small>${t('EGP','ج.م')}</small></div></div>
+      <div class="legend">${list.map(d=>`<div><i style="background:var(--mix${d.i})"></i><span>${d.name}</span><b dir="ltr">${pct(d.sales,sales)}</b></div>`).join('')}</div></div></article>`
   }
-  function decision(a){
-    const worst=branches().map((name,i)=>({name,w:sum(a.filter(r=>r.branch===i),'waste')})).sort((a,b)=>b.w-a.w)[0];
-    if(tier===0)return `<article class="tip">${t('Revenue per order','متوسط قيمة الطلب')} <strong>${money(sum(a,'revenue')/a.length)}</strong></article>`;
-    if(tier===1)return `<article class="tip">${t('Waste costs','تكلفة الهالك')} · ${worst.name} <strong>${money(worst.w)}</strong> ${branch<0?t('Highest across the three branches','الأعلى بين الفروع الثلاثة'):t('Included in expenses','محسوبة ضمن المصروفات')}</article>`;
-    const forecast=sum(a.filter(r=>r.day>=25),'revenue');
-    return `<article class="scenario">
-      <div><label for="cut">${t('Reduce waste by','قلّل الهالك بنسبة')} <b id="percent"></b></label><input id="cut" type="range" min="0" max="100" step="1" value="${cut}"><small>${t('Waste cost','تكلفة الهالك')} · ${money(sum(a,'waste'))}</small></div>
-      <div aria-live="polite">${t('Adjusted profit','الربح بعد التوفير')}<strong id="adjusted"></strong><small id="saving"></small></div>
-      <div>${t('Next 7 days · sales','مبيعات الـ٧ أيام الجاية')}<strong>${money(forecast)}</strong><small>${t('Baseline forecast repeats Mar 25–31','تقدير بتكرار مبيعات ٢٥–٣١ مارس')}</small></div>
-    </article>`
+  function compare(a){
+    const all=branch===-1;
+    const groups=(all?branches():products()).map((name,i)=>({name,i,...summary(a.filter(r=>r[all?'branch':'product']===i))}));
+    const key=byProfit?'net':'sales';
+    groups.sort((l,r)=>r[key]-l[key]);
+    const max=groups[0][key];
+    const target=64000*days()/31*(all?3:1);
+    const hit=sum(a,'revenue')/target;
+    const worst=groups.reduce((l,r)=>l.waste>r.waste?l:r);
+    const headers=t([all?'Branch':'Product','Revenue','Profit','Margin','Waste','Orders'],[all?'الفرع':'الصنف','الإيراد','الربح','الهامش','الهالك','الطلبات']);
+    return `<article class="comparison">
+      <div class="row"><h3>${all?t('Branch performance','أداء الفروع'):t('Product performance','أداء الأصناف')}</h3>
+      <select id="metric" aria-label="${t('Rank by','ترتيب حسب')}"><option value="revenue">${t('By revenue','حسب الإيراد')}</option><option value="profit" ${byProfit?'selected':''}>${t('By profit','حسب الربح')}</option></select></div>
+      <div class="ledger"><table><thead><tr>${headers.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${groups.map(g=>`<tr><td>${all?`<button data-drill="${g.i}">${g.name} ↗</button>`:g.name}</td>
+      ${['sales','net','margin','waste','orders'].map(k=>`<td class="${k===key?'sorted':k==='waste'&&g===worst?'warn':''}">${k===key?`<i style="width:${100*g[k]/max}%"></i>`:''}<bdi>${k==='margin'?g.margin:num(g[k])}</bdi></td>`).join('')}</tr>`).join('')}</tbody></table></div></article>
+      <article class="target"><h3>${t('Revenue vs. target','الإيراد مقابل الهدف')}</h3>
+      <div class="dial" style="--arc:${Math.min(1,hit)*180}deg"><div><strong dir="ltr">${pct(hit,1)}</strong><small>${t('of','من')} ${money(target)}</small></div></div>
+      <div class="row gap"><span>${t('Gap to target','الفرق عن الهدف')}</span><b dir="ltr">${hit>=1?'+':'−'}${num(Math.abs(sum(a,'revenue')-target))}</b></div>
+      <div class="row loss"><span>${t('Most waste','أعلى هالك')} · ${worst.name}</span><b>${num(worst.waste)}</b></div></article>`
+  }
+  let growth=0, expanded=false;
+  function outlook(a){
+    const daily=series(a).map(r=>sum(r,'revenue')), baseline=daily.slice(-7);
+    const n=daily.length-1, values=daily.concat(baseline.map(v=>v*(1+growth/100)));
+    const max=Math.ceil(Math.max(...daily,...baseline.map(v=>v*1.3))/2000)*2000;
+    const x=i=>46+i*580/(n+7),y=v=>178-v/max*148;
+    const line=(v,i)=>x(i)+','+y(v);
+    const actual=daily.map(line).join(' ');
+    const project=values.slice(n).map((v,i)=>line(v,n+i)).join(' ');
+    const ticks=[0,Math.floor(n/2),n,n+7];
+    return `<svg viewBox="0 0 666 214" class="forecast" dir="ltr" role="img" aria-label="${t('Actual and projected daily sales','الإيرادات اليومية الفعلية والمتوقعة')}">
+      <defs><linearGradient id="gold" x2="0" y2="1"><stop stop-color="currentColor" stop-opacity=".29"/><stop offset="1" stop-color="currentColor" stop-opacity=".01"/></linearGradient></defs>
+      <rect x="${x(n)}" width="${650-x(n)}" height="175" y="5" fill="var(--aqua)" opacity=".07" rx="6"/>
+      ${[0,.25,.5,.75,1].map(f=>`<path d="M40 ${y(max*f)}H650" stroke="var(--line)" stroke-dasharray="4 4"/><text x="0" y="${y(max*f)+4}">${max*f/1000}k</text>`).join('')}
+      <path d="M${x(n)} 5V178" stroke="var(--aqua)" stroke-dasharray="4 4" opacity=".6"/>
+      ${ticks.map(i=>`<text text-anchor="middle" x="${x(i)}" y="204">${i===n+7?t('Apr 7','٧ أبريل'):t('Mar '+(31-n+i),(31-n+i)+' مارس')}</text>`).join('')}
+      <polygon points="46,178 ${actual} ${x(n)},178" fill="url(#gold)"/>
+      <polyline points="${actual}" stroke="currentColor" stroke-width="3.4" stroke-linejoin="round" fill="none"/>
+      <polyline points="${project}" stroke="var(--aqua)" stroke-width="3" stroke-dasharray="6 4" stroke-linejoin="round" fill="none"/>
+      ${[n,n+7].map(i=>`<circle cx="${x(i)}" cy="${y(values[i])}" r="5" fill="${i===n?'currentColor':'var(--aqua)'}" stroke="var(--panel)" stroke-width="2"/>`).join('')}</svg>`
+  }
+  function planner(a){
+    const d=summary(a);
+    return `<div class="planning">
+      <article class="model">
+        <div class="row"><h3>${t('Scenario inputs','إعدادات السيناريو')}</h3><button data-do="reset">${t('Reset','إعادة ضبط')}</button></div>
+        <label for="cut">${t('Waste reduction','تقليل الهالك')}<output id="percent" dir="ltr"></output></label>
+        <input id="cut" type="range" min="0" max="100" step="1" value="${cut}">
+        <small>${t('Current waste','تكلفة الهالك')} · ${money(d.waste)}</small>
+        <label for="growth">${t('Sales growth','نمو المبيعات')}<output id="rate" dir="ltr"></output></label>
+        <input id="growth" type="range" min="-30" max="30" value="${growth}">
+        <small>${t('April 1–7 vs. March 25–31','١–٧ أبريل مقارنة بـ٢٥–٣١ مارس')}</small>
+        <div class="balance"><small>${t('Profit after waste reduction','الربح بعد تقليل الهالك')}</small><strong id="adjusted"></strong>
+        <span id="saving"></span></div>
+      </article>
+      <div class="projection">
+        <article class="outlook"><div class="row"><h3>${t('Daily sales outlook','توقّعات المبيعات اليومية')}</h3>
+        <small class="series"><i></i>${t('Actual','فعلي')} <i></i>${t('Scenario','سيناريو')}</small></div>
+        <div id="forecastChart"></div>
+        <div class="row next"><small>${t('Projected sales · April 1–7','المبيعات المتوقعة · ١–٧ أبريل')}</small><strong id="projected"></strong></div>
+        </article>
+        <article class="impact">
+         <h3>${t('Profit impact','أثر تقليل الهالك على الأرباح')}</h3>
+         <div class="row"><small>${t('Actual','فعلي')}</small><span><i id="actualBar"></i></span><b>${num(d.net)}</b></div>
+         <div class="row"><small>${t('Scenario','سيناريو')}</small><span><i id="newBar"></i></span><b id="after"></b></div>
+         <small id="marginNote"></small>
+        </article>
+      </div></div>`
   }
   function simulate(){
-    cut=+$('#cut').value;
-    const a=scope(),saved=Math.round(sum(a,'waste')*cut/100);
+    cut=+$('#cut').value;growth=+$('#growth').value;
+    const a=scope(),d=summary(a),saved=Math.round(d.waste*cut/100),adjusted=d.net+saved;
     $('#percent').textContent=cut+'%';
-    $('#adjusted').innerHTML=money(sum(a,'profit')+saved);
-    $('#saving').innerHTML=t('Saved ','التوفير ')+money(saved);
+    $('#rate').textContent=(growth>0?'+':'')+growth+'%';
+    $('#adjusted').innerHTML=money(adjusted);
+    $('#saving').innerHTML=t('Savings · ','التوفير · ')+money(saved);
+    $('#projected').innerHTML=money(sum(a.filter(r=>r.day>=25),'revenue')*(1+growth/100));
+    $('#forecastChart').innerHTML=outlook(a);
+    $('#actualBar').style.width=100*d.net/(d.net+d.waste)+'%';
+    $('#newBar').style.width=100*adjusted/(d.net+d.waste)+'%';
+    $('#after').textContent=num(adjusted);
+    $('#marginNote').textContent=t('Net margin: '+d.margin+' → '+pct(adjusted,d.sales)+' at unchanged sales.','هامش الربح من '+d.margin+' إلى '+pct(adjusted,d.sales)+' مع ثبات المبيعات.');
   }
   function dash(){
-    const a=scope(),rev=sum(a,'revenue'),profit=sum(a,'profit');
-    const kpis=[[t('Revenue','الإيراد'),num(rev)],[t('Net profit','صافي الربح'),num(profit)],[t('Margin','هامش الربح'),(100*profit/rev).toFixed(1)+'%'],[t('Orders','الطلبات'),num(a.length)]];
-    return `<div class="filters"><h2>${t('Sales overview','نظرة على المبيعات')} <small>${t('EGP','ج.م')}</small></h2>
+    const a=scope();
+    const titles=t(['Sales overview','Branch analytics','Profit & forecast studio'],['ملخص المبيعات','تحليل الفروع','تخطيط الأرباح والتوقعات']);
+    return `<div class="filters"><h2>${titles[tier]} <small>${t('EGP','ج.م')}</small></h2>
       ${tier?`<select id="branch" aria-label="${t('Branch','الفرع')}">${[t('All branches','كل الفروع'),...branches()].map((v,i)=>`<option value="${i-1}" ${branch===i-1?'selected':''}>${v}</option>`).join('')}</select>`:''}
       <select id="period" aria-label="${t('March 2026','مارس ٢٠٢٦')}">${[0,14,7].map(p=>`<option value="${p}" ${period===p?'selected':''}>${p?32-p:1}–31 ${t('Mar','مارس')} 2026</option>`).join('')}</select></div>
-      <div class="kpis">${kpis.map(k=>`<article><small>${k[0]}</small><strong dir="ltr">${k[1]}</strong></article>`).join('')}</div>
-      <div class="analytics">${chart(a)}${rank(a)}</div>${decision(a)}`
+      ${reportBody(a)}`
+  }
+  function reportBody(a){
+    const overview=metrics(a)+'<div class="reports">'+chart(a)+(tier?compare(a):mix(a))+'</div>';
+    if(!tier)return overview;
+    const premium=tier===2;
+    const title=premium?t('Explore actual sales & performance','راجع المبيعات والأداء الفعلي'):t('Explore product mix','شوف توزيع المبيعات حسب الصنف');
+    return (premium?planner(a):overview)+`<details class="more" ${expanded?'open':''}><summary>${title}</summary>${premium?overview:''}${mix(a)}</details>`
   }
   function sheet(){
     return `<div class="filters"><h2 dir="ltr">march_sales.xlsx</h2><button data-do="csv">${icon('download')} CSV</button></div>
@@ -213,6 +304,7 @@
   function render(focus){
     const top=dialog.scrollTop;
     dialog.classList.toggle('light',light);
+    dialog.dataset.plan=plans[tier];
     dialog.innerHTML=`<div class="shell">
       <header><div class="logo">${icon('cup')}</div><div class="identity"><b id="appName">${t('Mahrousa Coffee','بن المحروسة')}</b><small>${t('Sample data · March 2026','بيانات تجريبية · مارس ٢٠٢٦')}</small></div>
       <button data-do="theme" aria-pressed="${light}" aria-label="${t('Light theme','المظهر الفاتح')}">${icon('sun')}</button>
@@ -235,7 +327,7 @@
   function animateWork(){
     if(motion.matches)return;
     const panel=dialog.open?$('.work'):$('.art');
-    if(dialog.open && view==='dash' && tier===2 && innerWidth<741)dialog.scrollTop=0;
+    if(dialog.open && view==='dash')dialog.scrollTop=0;
     panel.animate([{opacity:.48,transform:'perspective(900px) translateY(12px) rotateX(8deg) scale(.965)'},{opacity:1,transform:'perspective(900px) translateY(-2px) rotateX(0deg) scale(1.005)'},{transform:'none'}],{duration:460,easing:'ease-out'});
     if(dialog.open)root.querySelectorAll('article').forEach((el,i)=>el.animate([{transform:'translateY(14px)',opacity:.4},{transform:'none',opacity:1}],{duration:300,delay:i*30,fill:'backwards'}))
   }
@@ -243,7 +335,15 @@
     if(running)return;
     const btn=e.target.closest('button');
     if(!btn)return;
+    if(btn.dataset.drill!=null){
+      branch=Number(btn.dataset.drill);expanded=!!$('.more')?.open;
+      render();$('#branch').focus({preventScroll:true});animateWork();if(tier===2) $('.more').scrollIntoView({block:'nearest'});return
+    }
+    if(btn.dataset.do==='reset'){
+      $('#cut').value=0;$('#growth').value=0;simulate();return
+    }
     if(btn.dataset.tier!=null){
+      if(tier!==Number(btn.dataset.tier)){light=Number(btn.dataset.tier)===0;expanded=false;}
       tier=Number(btn.dataset.tier); setColors();updateCard();
       root.querySelectorAll('[data-tier]').forEach(k=>k.setAttribute('aria-pressed',+k.dataset.tier===tier));
       $('#hero .detail').textContent=details();
@@ -271,20 +371,18 @@
     else if(id==='period')period=+e.target.value;
     else if(id==='extra'){extra=e.target.checked;updateCard()}
     else return;
+    expanded=!!$('.more')?.open;
     render('#'+id)
   });
   root.addEventListener('pointermove',e=>{
-    if(e.pointerType==='touch')return;
-    const plot=e.target.closest('.plot');
-    if(!plot)return;
-    const day=$('#day'),box=plot.getBoundingClientRect();
-    const fraction=Math.min(1,Math.max(0,((e.clientX-box.left)/box.width*640-45)/570));
-    day.value=Math.round(+day.min+fraction*(31-day.min));
+    if(e.pointerType==='touch'||e.target.id!=='day'||e.buttons)return;
+    const el=e.target,b=el.getBoundingClientRect();
+    el.value=Math.round(+el.min+(e.clientX-b.left)/b.width*(31-el.min));
     inspect()
   });
   root.addEventListener('input',e=>{
     if(e.target.id==='day')inspect();
-    if(e.target.id==='cut')simulate()
+    if(e.target.id==='cut'||e.target.id==='growth')simulate()
   });
   hero();
   new IntersectionObserver(entries=>{for(const entry of entries)host.classList.toggle('offscreen',!entry.isIntersecting)}).observe(host);
