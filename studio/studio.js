@@ -5,7 +5,7 @@
   if(!host || !window.cafeRows?.length) return;
   const base=new URL('.',document.currentScript.src).href;
   const root=host.attachShadow({mode:'open'});
-  root.innerHTML=`<link rel="stylesheet" href="${base}studio.css?v=4"><div id="hero"></div><dialog data-lenis-prevent aria-labelledby="appName"></dialog>`;
+  root.innerHTML=`<link rel="stylesheet" href="${base}studio.css?v=5"><div id="hero"></div><dialog data-lenis-prevent aria-labelledby="appName"></dialog>`;
   const $=sel=>root.querySelector(sel), dialog=$('dialog'), rows=window.cafeRows;
   const plans=['Basic','Pro','Premium'], price=[25,60,120], num=n=>Math.round(n).toLocaleString('en-US');
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
@@ -33,8 +33,8 @@
       ['صفحة واحدة · تنظيف البيانات ومتابعة المبيعات اليومية','٣ صفحات · مقارنة الفروع والأهداف باستخدام SQL وDAX','٥ صفحات · تحديث تلقائي ومحاكاة تأثير القرارات على الأرباح'])[tier]
   }
   function readout(){
-    const values=[sum(rows,'revenue'),sum(rows.filter(r=>r.branch===1),'waste'),sum(rows,'waste')*.15];
-    const copy=t(['Monthly sales','Nasr City waste','Save at 15% less waste'],['مبيعات الشهر','هالك مدينة نصر','التوفير بتقليل الهالك ١٥٪']);
+    const values=[sum(rows,'revenue'),sum(rows.filter(r=>r.product===2),'revenue'),sum(rows,'waste')*.15];
+    const copy=t(['Monthly sales','Pastry sales','Save at 15% less waste'],['مبيعات الشهر','مبيعات المخبوزات','التوفير بتقليل الهالك ١٥٪']);
     return `<small>${copy[tier]}</small><strong>${money(values[tier])}</strong>`
   }
   function updateCard(){
@@ -50,7 +50,52 @@
     card.querySelector('#bi-order').onclick=()=>open('quote');
     card.querySelector('#addon-bi-script-toggle').onchange=e=>{extra=e.target.checked;updateCard()};
   }
+  // Load the renderer only as the service approaches the viewport.
+  let model, loadModel, near=false, onscreen=false;
+  function loadScript(file){
+    return new Promise((resolve,reject)=>{
+      const script=document.createElement('script');
+      script.src=base+file;
+      script.onload=resolve;script.onerror=reject;
+      document.head.append(script)
+    })
+  }
+  function syncModel(){
+    model?.visible(onscreen&&!dialog.open&&!document.hidden);
+  }
+  function showPose(){
+    const image=$('.art img');
+    image.src=base+'pose-'+tier+'.webp';
+    image.alt=t(['Five crystal columns on a sales grid','A segmented ring of product shares','A forecast globe with three orbits'],
+      ['خمسة أعمدة على شبكة المبيعات','حلقة مقسمة حسب حصة كل صنف','كرة التوقعات ومداراتها الثلاثة'])[tier];
+    model?.change(tier,dialog.open)
+  }
+  async function mount(){
+    if(!near||model)return;
+    const canvas=$('.art canvas');
+    if(!canvas||canvas.dataset.attempted)return;
+    canvas.dataset.attempted='true';
+    try{
+      loadModel??=Promise.all([loadScript('three.min.js'),loadScript('sculpture.js')]);
+      await loadModel;
+      if(!canvas.isConnected||!near){canvas.removeAttribute('data-attempted');return}
+      if(!canvas.getContext('webgl2',{alpha:true,antialias:true,powerPreference:'low-power'}))return;
+      model=window.mountSculpture(window.THREE,canvas,tier,motion);
+      canvas.parentElement.classList.add('rendered');
+      canvas.addEventListener('webglcontextlost',()=>{
+        canvas.parentElement?.classList.remove('rendered');
+        model?.dispose();model=null
+      },{once:true});
+      syncModel()
+    }catch(error){
+      console.warn('Using rendered tier previews',error)
+    }
+  }
+  document.addEventListener('visibilitychange',syncModel);
+  dialog.addEventListener('close',syncModel);
+
   function hero(){
+    model?.dispose();model=null;
     finishMotion();
     updateCard();
     setColors();
@@ -65,18 +110,18 @@
         <button class="quiet" data-do="dash">${icon('expand')} ${t('Skip to demo','افتح الديمو')}</button></div>
       </div>
       <div class="scene">
-        <div class="art"><img src="${base}glass.webp" width="760" height="760" alt="" loading="lazy" decoding="async"></div>
+        <div class="art"><img width="960" height="960" alt="" loading="lazy" decoding="async"><canvas aria-hidden="true"></canvas></div>
         <div class="readout">${readout()}</div><button class="ticket" data-do="sheet" dir="ltr">${icon('file')}<span>march_sales.xlsx<small>${t('Preview 1,420 sample orders','معاينة ١٬٤٢٠ طلب تجريبي')}</small></span>↗</button>
         <div class="stages" dir="ltr" aria-hidden="true">${['01','02','03'].map((v,i)=>`<span class="${i===tier?'on':''}">${v} &nbsp;${t(['Monitor','Analyze','Predict'],['متابعة','تحليل','توقّع'])[i]}</span>`).join('')}</div>
       </div></section>`;
     const scene=$('.scene');
+    showPose();mount();
     scene.onpointermove=e=>{
-      if(motion.matches||e.pointerType==='touch'||running) return;
+      if(motion.matches||running||!model)return;
       const b=scene.getBoundingClientRect();
-      scene.style.setProperty('--x',((e.clientX-b.left)/b.width-.5)*14+'deg');
-      scene.style.setProperty('--y',(.5-(e.clientY-b.top)/b.height)*14+'deg')
+      model.aim((e.clientX-b.left)/b.width-.5,(e.clientY-b.top)/b.height-.5)
     };
-    scene.onpointerleave=()=>{scene.style.removeProperty('--x');scene.style.removeProperty('--y')};
+    scene.onpointerleave=()=>model?.aim(0,0);
   }
   async function transform(){
     if(running) return;
@@ -323,6 +368,7 @@
     view=next;
     render();
     if(!dialog.open) dialog.showModal();
+    syncModel();
     $('[data-do="close"]').focus({preventScroll:true});
     dialog.scrollTop=0;
   }
@@ -361,25 +407,10 @@
   }
 
   function previewMotion(tl,overlay,dir){
-    const scene=$('.scene');
-    const fx=overlay(scene,'tier-fx');
-    const layer=()=>overlay(fx,'tier-layer');
-    tl.from($('.readout'),{rotationX:-68*dir,y:15,opacity:0,transformPerspective:460,duration:.48},.11)
+    tl.from($('.readout'),{y:12,scale:.93,opacity:0,duration:.48},.11)
       .from($('.ticket'),{x:-dir*19,y:7,opacity:.52,duration:.48},.06);
     if(card)tl.from(card.querySelector('.pricing-val'),{rotationX:-55*dir,transformPerspective:360,y:8,opacity:.25,duration:.39},0);
-    if(tier===0){
-      const bars=Array.from({length:11},layer);
-      tl.fromTo(bars,{scaleY:0,opacity:0},{scaleY:1,opacity:.8,stagger:.022,duration:.23},0)
-        .to(bars,{opacity:0,y:-32,stagger:.021,duration:.26},.26);
-    }else if(tier===1){
-      const beam=layer();
-      tl.fromTo(beam,{top:dir>0?'85%':'15%',opacity:0},{opacity:1,top:'50%',ease:'power2.in',duration:.32},0)
-        .to(beam,{top:dir>0?'15%':'85%',opacity:0,duration:.44},.32);
-    }else{
-      const orbits=Array.from({length:3},layer);
-      tl.fromTo(orbits,{rotationX:64,scale:.46,opacity:0,y:60},{scale:.95,opacity:.85,y:0,duration:.31,stagger:.09},0)
-        .to(orbits,{y:-90,scale:1.23,opacity:0,duration:.48,stagger:.09},.31);
-    }
+    if(!model)tl.from($('.art img'),{opacity:.25,scale:.85,rotation:dir*8,duration:.5},0);
   }
 
   function animateWork(){
@@ -398,7 +429,7 @@
     tier=next;
     light=tier===0;
     expanded=false;
-    setColors();updateCard();
+    setColors();updateCard();showPose();
     root.querySelectorAll('#hero [data-tier]').forEach(k=>k.setAttribute('aria-pressed',+k.dataset.tier===tier));
     $('#hero .detail').textContent=details();
     $('.readout').innerHTML=readout();
@@ -526,6 +557,13 @@
     if(e.target.id==='cut'||e.target.id==='growth'){finishMotion();simulate()}
   });
   hero();
-  new IntersectionObserver(entries=>{for(const entry of entries)host.classList.toggle('offscreen',!entry.isIntersecting)}).observe(host);
+  new IntersectionObserver(entries=>{
+    near=entries[entries.length-1].isIntersecting;
+    if(near)mount();
+  },{rootMargin:'550px'}).observe(host);
+  new IntersectionObserver(entries=>{
+    onscreen=entries[entries.length-1].isIntersecting;
+    syncModel();
+  }).observe(host);
   new MutationObserver(()=>{hero();if(dialog.open)render()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 })();
