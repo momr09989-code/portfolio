@@ -38,17 +38,14 @@
     return `<small>${copy[tier]}</small><strong>${money(values[tier])}</strong>`
   }
   function updateCard(){
-    if(!card)return;
-    const total=price[tier]+(extra?5:0);
-    card.querySelector('#bi-total-price').textContent=total;
-    card.querySelector('#bi-plan').textContent='/ '+plans[tier];
-    card.querySelector('#bi-details').textContent=details();
-    card.querySelector('#bi-order-price').textContent='($'+total+')';
-    card.querySelector('#addon-bi-script-toggle').checked=extra;
+    if(card) window.serviceDesk.syncBI(tier,extra);
   }
-  if(card){
-    card.querySelector('#bi-order').onclick=()=>open('quote');
-    card.querySelector('#addon-bi-script-toggle').onchange=e=>{extra=e.target.checked;updateCard()};
+  if(card) {
+    window.addEventListener('bi:package',e=>{
+      extra=e.detail.extra;
+      if(tier===e.detail.tier)updateCard();
+      else selectTier(e.detail.tier);
+    });
   }
   // Load the renderer only as the service approaches the viewport.
   let model, loadModel, near=false, onscreen=false;
@@ -533,7 +530,10 @@
       case 'theme':light=!light;dialog.classList.toggle('light',light);btn.setAttribute('aria-pressed',light);break;
       case 'csv':csv();break;
       case 'previous':case 'next':page+=action==='next'?1:-1;render('[data-do="'+action+'"]');break;
-      case 'sheet':case 'quote':case 'dash':open(action);animateWork();break
+      case 'quote':
+        if(card){dialog.close();window.serviceDesk.order('bi');break;}
+        open('quote');break;
+      case 'sheet':case 'dash':open(action);animateWork();break
     }
   });
   root.addEventListener('change',e=>{

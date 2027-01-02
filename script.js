@@ -8,7 +8,7 @@
   const nav = document.querySelector('.site-nav');
   const profileImage = document.getElementById('profile-image');
   const profileFrame = document.querySelector('.profile-frame');
-  const prefersReducedMotion = false;
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // Sticky Header Scroll Transition (Optimized with requestAnimationFrame)
   if (header) {
@@ -141,14 +141,14 @@
     "nav-contact": "Contact",
     "toggle-lang": "Lang: <strong class=\"lang-text\">AR</strong>",
     "toggle-theme": "Theme: <strong class=\"theme-text\">Dark</strong>",
-    "hero-status": "Available for opportunities",
+    "hero-status": "Open to internships & freelance projects",
     "hero-greeting": "Hello, I’m",
     "hero-name-first": "Omar",
     "hero-name-last": "Ebied.",
-    "hero-role": "Data Engineer &amp; Cybersecurity Specialist",
-    "hero-usp": "I help growing businesses unlock actionable insights from their data and secure their systems through data-driven analysis and strong security fundamentals.",
+    "hero-role": "Data Engineer | Analytics & Automation",
+    "hero-usp": "I build data pipelines, automate reporting and turn spreadsheets into Power BI dashboards that help teams decide what to do next.",
     "hero-cta-work": "View My Work",
-    "hero-cta-cv": "View CV",
+    "hero-cta-cv": "Download CV",
     "bi-featured": "Power BI Dashboards ($25+)",
     "bi-title": "Interactive Business Dashboards",
     "bi-desc": "Turn your Excel files into a sales dashboard. Try the café demo to compare branches and see how reducing waste changes profit.",
@@ -157,33 +157,28 @@
     "hero-location": "<i>⌖</i> Cairo, Egypt",
     "hero-grad": "<i>◈</i> HNU • Class of 2028",
     "chip-data": "DATA",
-    "chip-sec": "SECURE",
+    "chip-sec": "SQL",
     "hero-scroll": "<span>SCROLL</span><span>TO</span><span>EXPLORE</span>",
     "about-num": "01",
     "about-label": "About me",
     "about-greeting": "Hi, I'm Omar Ebied",
-    "about-hook": "Building the bridge between <em>raw data</em>, strategic insights, and secure systems.",
+    "about-hook": "I check the data <em>behind the chart.</em>",
     "about-title": "Building the bridge between <em>raw data</em>, strategic insights, and secure systems.",
-    "about-p1": "With a rigorous foundation in Computer Science &amp; Information Technology at Helwan National University and specialized training through the Digital Egypt Pioneers Initiative (DEPI) in Big Data and NTI in Cybersecurity, I focus on solving complex data challenges from the ground up.",
-    "about-p2": "My work bridges high-throughput data processing, scalable relational database design, and hands-on network security defense—ensuring organizational data infrastructure is both performant and resilient against real-world vulnerabilities.",
+    "about-p1": "I’m Omar, a Computer Science and Information Technology student at Helwan National University in Cairo, graduating in 2028. I’m focusing on data engineering through the Microsoft Data Engineer track at DEPI.",
+    "about-p2": "For Nabd Masr, I designed the Azure SQL tables and views behind a traffic dashboard. For our banking project, I wrote checks that matched over a million transactions to the warehouse. My cybersecurity training at NTI also shaped how I think about access to data.",
     "about-link": "My education &amp; certificates",
     "qi-badge": "Quick Info",
     "qi-name-lbl": "Name",
     "qi-name-val": "Omar Ebied",
     "qi-track-lbl": "Track",
-    "qi-track-val": "Data Engineering &amp; Cybersecurity",
+    "qi-track-val": "Data Engineering & Analytics",
     "qi-email-lbl": "Email",
     "qi-location-lbl": "Location",
     "qi-location-val": "Cairo, Egypt",
     "qi-education-lbl": "Education",
     "qi-education-val": "Helwan National University (CSIT)",
     "qi-contact-btn": "Get In Touch",
-    "stat-years-val": "2024<span>—</span>2028",
-    "stat-years-lbl": "CSIT at HNU",
-    "stat-tracks-val": "2<span>+</span>",
-    "stat-tracks-lbl": "Technical tracks",
-    "stat-proj-val": "4",
-    "stat-proj-lbl": "Core projects",
+
     "edu-num": "02",
     "edu-label": "Education &amp; Certificates",
     "edu-kicker": "2024 — 2028 <span>•</span> Cairo, Egypt",
@@ -222,25 +217,14 @@
     "skills-num": "03",
     "skills-label": "Skills",
     "skills-title": "A practical, <em>growing toolkit.</em>",
-    "skills-sub": "Categorized technical expertise and core engineering competencies based on hands-on academic training and practical lab experience.",
-    "skills-tab-prog": "Programming Languages",
-    "skills-tab-data": "Data &amp; Tech",
-    "skills-tab-sec": "Cybersecurity &amp; Tools",
-    "skills-tab-soft": "Soft Skills",
+    "skills-sub": "Pick a tool to see where I used it or how I learned it.",
+
     "cat-g1-badge": "Group 01",
     "cat-g1-title": "Programming Languages",
     "cat-g1-desc": "Foundational, system, and web development languages utilized for data scripting, algorithmic problem-solving, and responsive web user interfaces.",
     "cat-g2-badge": "Group 02",
     "cat-g2-title": "Data &amp; Tech",
-    "skill-databricks-title": "Databricks",
-    "skill-databricks-sub": "Lakehouse architecture and shared storage for analytics and AI",
-    "skill-databricks-badge": "Fundamentals",
-    "skill-data-intelligence-title": "Data Intelligence Platform",
-    "skill-data-intelligence-sub": "How metadata connects datasets, business context and AI tools",
-    "skill-data-intelligence-badge": "Databricks",
-    "skill-data-management-title": "Data Management Platforms",
-    "skill-data-management-sub": "Data catalogs, access controls and lineage from source to report",
-    "skill-data-management-badge": "Governance",
+
     "cat-g2-desc": "SQL, database design, lakehouse architecture and data governance.",
     "cat-g3-badge": "Group 03",
     "cat-g3-title": "Cybersecurity &amp; Tools",
@@ -248,76 +232,22 @@
     "cat-g4-badge": "Group 04",
     "cat-g4-title": "Soft Skills",
     "cat-g4-desc": "Interpersonal strengths and disciplined execution habits essential for agile engineering environments and collaborative projects.",
-    "skill-py-title": "Python (Scripting)",
-    "skill-py-sub": "Data manipulation, automation scripts, Pandas &amp; NumPy analysis",
-    "skill-py-badge": "Core Scripting",
-    "skill-c-sub": "Low-level memory management, pointers, and foundational computer architecture",
-    "skill-c-badge": "Systems",
-    "skill-cpp-sub": "Object-oriented architecture, standard template library, efficient algorithms",
-    "skill-cpp-badge": "OOP &amp; DSA",
-    "skill-java-sub": "Enterprise object-oriented paradigms, class modeling, robust modular programming",
-    "skill-java-badge": "Object-Oriented",
-    "skill-html-sub": "Semantic documents, accessible markup structure, SEO-optimized elements",
-    "skill-html-badge": "Markup",
-    "skill-css-sub": "Modern responsive styling, CSS Grid, Flexbox, custom design tokens &amp; animations",
-    "skill-css-badge": "Styling",
-    "skill-js-sub": "Client-side interactivity, DOM event handling, async data fetching &amp; modern ES6+",
-    "skill-js-badge": "Frontend",
-    "skill-sql-sub": "Advanced multi-table joins, subqueries, grouping, and window functions",
-    "skill-sql-badge": "HackerRank Certified",
-    "skill-mssql-sub": "T-SQL programming, stored procedures, triggers, views, and index tuning",
-    "skill-mssql-badge": "Enterprise RDBMS",
-    "skill-rdbms-sub": "Relational schema design, ACID properties, foreign key integrity, and transactions",
-    "skill-rdbms-badge": "Architecture",
-    "skill-bigdata-title": "Big Data Concepts",
-    "skill-bigdata-sub": "Volume, velocity, variety; distributed processing concepts, scalable ETL pipelines",
-    "skill-bigdata-badge": "DEPI Track",
-    "skill-dbdesign-title": "Database Design",
-    "skill-dbdesign-sub": "Entity-Relationship diagrams (ERD), normalization (1NF to 3NF/BCNF), constraints",
-    "skill-dbdesign-badge": "Data Modeling",
-    "skill-ccna-sub": "Cisco networking fundamentals, OSI model, IP subnetting, routing &amp; switching",
-    "skill-ccna-badge": "Networking",
-    "skill-kali-sub": "Dedicated security distro, bash shell scripting, penetration testing suite",
-    "skill-kali-badge": "OS &amp; PenTest",
-    "skill-nmap-sub": "Network discovery, host active mapping, port scanning, and service detection",
-    "skill-nmap-badge": "Reconnaissance",
-    "skill-wireshark-sub": "Packet capture, protocol dissection, network traffic troubleshooting, filters",
-    "skill-wireshark-badge": "Traffic Analysis",
-    "skill-arp-title": "ARP Spoofing",
-    "skill-arp-sub": "ARP cache poisoning simulation, MITM attack routing, mitigation mechanisms",
-    "skill-arp-badge": "MITM Lab",
-    "skill-mitm-sub": "HTTP/HTTPS traffic interception, SSL certificate inspection, real-time packet modification",
-    "skill-mitm-badge": "Proxy Intercept",
-    "skill-ps-title": "Problem-Solving",
-    "skill-ps-sub": "Systematic decomposition of complex technical challenges, methodical debugging",
-    "skill-ps-badge": "Analytical",
-    "skill-tw-title": "Teamwork",
-    "skill-tw-sub": "Cross-functional collaboration, git teamwork, mutual code reviews, knowledge sharing",
-    "skill-tw-badge": "Collaboration",
-    "skill-wp-title": "Working Under Pressure",
-    "skill-wp-sub": "Maintaining composure and code quality during tight project deadlines and deliverables",
-    "skill-wp-badge": "Resilience",
-    "skill-comm-title": "Communication",
-    "skill-comm-sub": "Clear technical documentation, articulating architectural decisions, active listening",
-    "skill-comm-badge": "Clarity",
-    "skill-adapt-title": "Adaptability",
-    "skill-adapt-sub": "Rapidly learning new programming languages, toolchains, frameworks, and workflows",
-    "skill-adapt-badge": "Growth Mindset",
+
     "exp-num": "04",
     "exp-label": "Experience",
     "exp-title": "Learning by solving <em>real problems.</em>",
     "exp-depi-date": "Jul 2026 <span>—</span> Present",
     "exp-depi-kicker": "DEPI Trainee · Data Science",
     "exp-depi-title": "Microsoft Data Engineer Track",
-    "exp-depi-c": "Building the foundations needed to work with modern data systems.",
-    "exp-depi-a": "Training in data engineering concepts, databases, analysis workflows, and Microsoft-aligned tools.",
-    "exp-depi-r": "Strengthening a structured, industry-relevant path toward a data engineering career.",
+    "exp-depi-c": "Combine traffic, weather and bus readings for six corridors.",
+    "exp-depi-a": "Designed Azure SQL tables and built T-SQL views for the team.",
+    "exp-depi-r": "The dashboard shows congestion, latest bus positions and two-hour speed trends.",
     "exp-nti-date": "Sep 2025",
     "exp-nti-kicker": "NTI Trainee &amp; Freelancer",
     "exp-nti-title": "Cybersecurity",
     "exp-nti-c": "Exploring practical network security concepts and common attack surfaces.",
     "exp-nti-a": "Applied reconnaissance, traffic analysis, and security assessment techniques in lab environments.",
-    "exp-nti-r": "Built practical awareness of how security fundamentals protect systems and data.",
+    "exp-nti-r": "Completed 60 technical hours and 12 hours of freelance training.",
     "car-lbl-c": "<i>C</i> Challenge",
     "car-lbl-a": "<i>A</i> Action",
     "car-lbl-r": "<i>R</i> Result",
@@ -338,40 +268,28 @@
     "tab-portfolio-title": "Bespoke Portfolio ($10)",
     "tab-data-title": "Data Cleaning &amp; Analysis ($10)",
     "serv-badge": "SOLUTIONS &amp; EXPERTISE",
-    "serv-kinetic-sub": "Hover over the letters to assemble • Professional freelance solutions calculated for maximum ROI",
-    "srv-port-badge": "MOSTAQL &amp; KHAMSAT VERIFIED",
-    "srv-port-title": "Bespoke Interactive Personal Portfolio",
-    "srv-port-desc": "Fast, responsive personal landing page engineered to Apple HIG standards with clean code and full mobile/Retina compatibility.",
-    "srv-price-label": "Interactive Service Price:",
-    "srv-port-period": "/ full project",
-    "srv-port-base-note": "Base price starts at $10 only",
-    "srv-addons-header": "Available Service Add-ons:",
-    "srv-addon-gsap-title": "Pro GSAP Motion &amp; Animations",
-    "srv-addon-gsap-cost": "+ $5",
-    "srv-addon-gsap-desc": "Smooth interactive 3D card levitation, staggered text reveals, and dynamic hover effects.",
-    "srv-addon-deploy-title": "Live Deployment on GitHub Pages",
-    "srv-addon-deploy-cost": "+ $5",
-    "srv-addon-deploy-desc": "Full Git repository setup and instant live hosting on a github.io domain with free SSL security.",
-    "srv-port-order-btn": "Order Service Now ($<span id=\"btn-portfolio-price-display\">10</span>)",
-    "srv-port-guarantee": "🛡️ 100% Satisfaction Guaranteed • Open source code with zero hidden monthly fees",
-    "srv-data-badge": "Data Engineering &amp; Python",
-    "srv-data-title": "Data Cleaning, Structuring &amp; Pipeline Automation",
-    "srv-data-desc": "Auditing and preprocessing large datasets, handling missing values &amp; duplicates, and standardizing schemas for immediate analysis or ML.",
-    "srv-data-period": "/ up to 5,000 rows",
-    "srv-data-base-note": "Base price starts at $10 for datasets up to 5K rows",
-    "srv-addon-dash-title": "Single interactive chart (Plotly)",
-    "srv-addon-dash-desc": "Explore one metric from the cleaned dataset in a standalone chart.",
-    "srv-addon-script-title": "Python Automation Pipeline Script",
-    "srv-addon-script-desc": "Delivery of a fully documented Python script to re-run data cleaning on any future batch with one command.",
-    "srv-data-order-btn": "Order Data Cleaning ($<span id=\"btn-data-price-display\">10</span>)",
-    "srv-data-guarantee": "⚡ Absolute numerical accuracy • Comprehensive Data Quality report included upon delivery",
-    "srv-data-studio-title": "Raw Dataset Preview (Raw CSV Stream)",
-    "srv-data-studio-sub": "Click the button to run the Python processing pipeline and fix corrupt values and duplicates.",
-    "srv-data-studio-btn": "Clean Data &amp; Fix Values",
-    "proj-num": "06",
+    "serv-kinetic-sub": "Choose a service, compare packages and request a quote.",
+
+    "proj-num": "05",
     "proj-label": "Selected work",
     "proj-title": "Projects with a <em>purpose.</em>",
-    "proj-intro": "A selection of work across data, cybersecurity, and the web.",
+    "proj-intro": "Explore the workflow, my role and the results of each project.",
+    "proj-fatma-kicker": "Portfolio website · Economics",
+    "proj-fatma-title": "Fatma El-Zahraa | Personal portfolio",
+    "proj-fatma-desc": "A portfolio for an economics graduate, bringing together bank internships, research and certificates.",
+    "proj-fatma-role": "Front-end development",
+    "proj-fatma-tools": "HTML · CSS · JavaScript · GSAP",
+    "proj-fatma-c": "Make a long academic CV easy to scan on mobile.",
+    "proj-fatma-a": "I grouped the internships into a timeline and added certificate previews.",
+    "proj-fatma-r": "Visitors can review experience, open certificates and download the CV from one page.",
+    "proj-hamdy-kicker": "Portfolio website · Banking",
+    "proj-hamdy-title": "Mohamed Hamdy | Professional portfolio",
+    "proj-hamdy-desc": "A personal website covering direct sales, bank operations and professional training.",
+    "proj-hamdy-role": "Front-end development",
+    "proj-hamdy-tools": "HTML · CSS · JavaScript",
+    "proj-hamdy-c": "Separate job experience from qualifications without splitting the CV across pages.",
+    "proj-hamdy-a": "I built responsive sections with quick navigation and a chronological work history.",
+    "proj-hamdy-r": "Visitors can jump to a role, review credentials or open the résumé.",
     "proj-lbl-role": "Role:",
     "proj-lbl-c": "Challenge",
     "proj-lbl-a": "Action",
@@ -462,20 +380,9 @@
     "ach-3-kicker": "Technical Practice",
     "ach-3-title": "Hands-on Projects",
     "ach-3-desc": "Continuously applying computer science theory and security fundamentals through applied technical projects.",
-    "test-num": "08",
-    "test-label": "Testimonials",
-    "test-title": "Collaboration leaves an <em>impression.</em>",
-    "test-note": "Feedback is most valuable when it is authentic. These cards are ready for verified quotes from Omar’s peers and mentors.",
+
     "proj-repo-btn": "GitHub Repo",
-    "test-1-quote": "Omar consistently demonstrates analytical rigor in designing relational schemas and data processing pipelines. His dedication to clean architecture and security is outstanding.",
-    "test-1-name": "Ahmed Mostafa",
-    "test-1-role": "DEPI Peer · Data Track Collaborator",
-    "test-2-quote": "A sharp, proactive engineer with deep problem-solving intuition. Omar grasps complex database optimization and network security principles rapidly and executes methodically.",
-    "test-2-name": "Mahmoud Hassan",
-    "test-2-role": "Technical Mentor · Database &amp; Systems",
-    "test-3-quote": "Collaborating with Omar was seamless. He bridges front-end responsiveness with robust data structures, delivering clean, reliable, and user-centric results on schedule.",
-    "test-3-name": "Kareem Adel",
-    "test-3-role": "Project Lead · UI Collaborator",
+
     "contact-num": "09",
     "contact-label": "Contact",
     "contact-title": "Let’s make your data <em>work harder.</em>",
@@ -484,7 +391,7 @@
     "contact-li": "LinkedIn profile ↗",
     "freelance-title": "Available for Freelance &amp; Contract Work",
     "freelance-upwork-sub": "Global Freelance &amp; Enterprise Contracts",
-    "freelance-mostaql-sub": "Verified Freelancer Profile",
+    "freelance-mostaql-sub": "Freelancer profile",
     "freelance-khamsat-sub": "Specialized Technical Services",
     "form-name-lbl": "Name",
     "form-name-ph": "Your name",
@@ -506,11 +413,11 @@
     "footer-wa": "WhatsApp ↗",
     "footer-freelance-label": "Freelance:",
     "footer-whoami-label": "Who Am I",
-    "footer-whoami-bio": "Omar Ebied. Data Engineer & Cybersecurity Specialist building secure and scalable data solutions.",
+    "footer-whoami-bio": "Omar Ebied. Data pipelines, analytics and automation in Cairo, Egypt.",
     "footer-copyright": "Omar Ebied. All rights reserved.",
     "footer-back-to-top": "Back to top ↑",
     "modal-cv-kicker": "Curriculum Vitae <span>•</span> Omar Ebied",
-    "modal-cv-title": "Curriculum Vitae (CV) Preview",
+    "modal-cv-title": "Choose a CV to download",
     "modal-cv-fmt-lbl": "Format:",
     "modal-cv-fmt-val": "PDF &amp; DOCX • Verified Version",
     "modal-cv-dl-btn": "Open in Drive / Download",
@@ -556,12 +463,12 @@
     "nav-contact": "تواصل معي",
     "toggle-lang": "اللغة: <strong class=\"lang-text\">EN</strong>",
     "toggle-theme": "المظهر: <strong class=\"theme-text\">داكن</strong>",
-    "hero-status": "متاح للفرص والتعاقدات",
+    "hero-status": "متاح للتدريب ومشاريع العمل الحر",
     "hero-greeting": "مرحباً، أنا",
     "hero-name-first": "عمر",
     "hero-name-last": "عبيد.",
-    "hero-role": "مهندس بيانات وأخصائي أمن سيبراني",
-    "hero-usp": "أساعد الشركات والمؤسسات على استخراج رؤى دقيقة من بياناتهم وتأمين أنظمتهم من خلال تحليل بيانات متقدم وأسس أمان متينة.",
+    "hero-role": "مهندس بيانات | تحليلات وأتمتة",
+    "hero-usp": "أبني مسارات للبيانات وأؤتمت التقارير وأحوّل ملفات Excel إلى لوحات Power BI تساعد الفرق على اتخاذ قراراتها.",
     "hero-cta-work": "استعرض أعمالي",
     "hero-cta-cv": "تحميل السيرة الذاتية",
     "bi-featured": "لوحات Power BI (من ٢٥ دولار)",
@@ -572,33 +479,28 @@
     "hero-location": "<i>⌖</i> القاهرة، مصر",
     "hero-grad": "<i>◈</i> جامعة حلوان الأهلية • دفعة ٢٠٢٨",
     "chip-data": "بيانات",
-    "chip-sec": "أمان",
+    "chip-sec": "SQL",
     "hero-scroll": "<span>مرر</span><span>إلى</span><span>الأسفل</span>",
     "about-num": "٠١",
     "about-label": "نبذة عني",
     "about-greeting": "مرحباً، أنا عمر عبيد",
-    "about-hook": "بناء الجسر بين <em>البيانات الخام</em>، والرؤى الاستراتيجية، والأنظمة الآمنة.",
+    "about-hook": "أراجع البيانات <em>وراء كل رسم.</em>",
     "about-title": "بناء الجسر بين <em>البيانات الخام</em>، والرؤى الاستراتيجية، والأنظمة الآمنة.",
-    "about-p1": "مع أساس متين في علوم الحاسب وتكنولوجيا المعلومات بجامعة حلوان الأهلية وتدريب متخصص عبر مبادرة رواد تكنولوجيا مصر (DEPI) في البيانات الضخمة ومعهد NTI في الأمن السيبراني، أركز على حل تحديات البيانات المعقدة من جذورها.",
-    "about-p2": "يجمع عملي بين معالجة البيانات عالية الكفاءة، وتصميم قواعد البيانات العلائقية القابلة للتوسع، والدفاع العملي لأمن الشبكات—مما يضمن بنية بيانات مؤسسية عالية الأداء ومحصنة ضد الثغرات الواقعية.",
+    "about-p1": "أنا عمر، طالب علوم حاسب وتكنولوجيا معلومات بجامعة حلوان الأهلية، دفعة ٢٠٢٨. أتخصص في هندسة البيانات ضمن مسار Microsoft Data Engineer بمبادرة رواد مصر الرقمية.",
+    "about-p2": "صممت جداول واستعلامات Azure SQL للوحة المرور في نبض مصر. وفي مشروع البنوك كتبت فحوصات لمطابقة أكثر من مليون معاملة مع مستودع البيانات. ومن تدريبي في الأمن السيبراني في NTI تعلمت أهمية تحديد صلاحيات الوصول.",
     "about-link": "مسيرتي التعليمية وشهاداتي",
     "qi-badge": "معلومات سريعة",
     "qi-name-lbl": "الاسم",
     "qi-name-val": "عمر عبيد",
     "qi-track-lbl": "المسار",
-    "qi-track-val": "هندسة البيانات والأمن السيبراني",
+    "qi-track-val": "هندسة البيانات والتحليلات",
     "qi-email-lbl": "البريد الإلكتروني",
     "qi-location-lbl": "الموقع",
     "qi-location-val": "القاهرة، مصر",
     "qi-education-lbl": "التعليم",
     "qi-education-val": "جامعة حلوان الأهلية (CSIT)",
     "qi-contact-btn": "تواصل معي لبدء مشروعك",
-    "stat-years-val": "٢٠٢٤<span>—</span>٢٠٢٨",
-    "stat-years-lbl": "علوم الحاسب بـ HNU",
-    "stat-tracks-val": "٢<span>+</span>",
-    "stat-tracks-lbl": "مسارات تخصصية",
-    "stat-proj-val": "٤",
-    "stat-proj-lbl": "مشاريع عملية رئيسية",
+
     "edu-num": "٠٢",
     "edu-label": "التعليم والشهادات",
     "edu-kicker": "٢٠٢٤ — ٢٠٢٨ <span>•</span> القاهرة، مصر",
@@ -637,25 +539,14 @@
     "skills-num": "٠٣",
     "skills-label": "المهارات",
     "skills-title": "مجموعة مهارات عملية <em>ومتطورة باستمرار.</em>",
-    "skills-sub": "خبرات تقنية مصنفة وكفاءات هندسية رئيسية مبنية على تدريب أكاديمي وتطبيقات عملية في المختبرات.",
-    "skills-tab-prog": "لغات البرمجة",
-    "skills-tab-data": "تكنولوجيا البيانات",
-    "skills-tab-sec": "الأمن السيبراني والأدوات",
-    "skills-tab-soft": "المهارات الشخصية",
+    "skills-sub": "اختار أداة عشان تشوف المشروع أو التدريب المرتبط بيها.",
+
     "cat-g1-badge": "المجموعة الأولى",
     "cat-g1-title": "لغات البرمجة",
     "cat-g1-desc": "لغات برمجية أساسية ونظامية ولتطوير الويب تُستخدم في معالجة البيانات، حل المشكلات الخوارزمية، وبناء واجهات مستخدم متجاوبة.",
     "cat-g2-badge": "المجموعة الثانية",
     "cat-g2-title": "تكنولوجيا البيانات",
-    "skill-databricks-title": "Databricks",
-    "skill-databricks-sub": "بنية Lakehouse وتخزين البيانات للتحليلات والذكاء الاصطناعي",
-    "skill-databricks-badge": "أساسيات",
-    "skill-data-intelligence-title": "منصة ذكاء البيانات",
-    "skill-data-intelligence-sub": "دور البيانات الوصفية في ربط مجموعات البيانات بسياق العمل وأدوات الذكاء الاصطناعي",
-    "skill-data-intelligence-badge": "Databricks",
-    "skill-data-management-title": "منصات إدارة البيانات",
-    "skill-data-management-sub": "فهارس البيانات وصلاحيات الوصول وتتبّع البيانات من المصدر إلى التقرير",
-    "skill-data-management-badge": "الحوكمة",
+
     "cat-g2-desc": "لغة SQL وتصميم قواعد البيانات وبنية Lakehouse وحوكمة البيانات.",
     "cat-g3-badge": "المجموعة الثالثة",
     "cat-g3-title": "الأمن السيبراني والأدوات",
@@ -663,76 +554,22 @@
     "cat-g4-badge": "المجموعة الرابعة",
     "cat-g4-title": "المهارات الشخصية",
     "cat-g4-desc": "قدرات تواصل وانضباط عملي أساسية لبيئات العمل الهندسية التعاونية وإدارة المشاريع التقنية.",
-    "skill-py-title": "بايثون (Scripting)",
-    "skill-py-sub": "معالجة البيانات، اسكربتات الأتمتة، والتحليل بمكتبات Pandas و NumPy",
-    "skill-py-badge": "برمجة أساسية",
-    "skill-c-sub": "إدارة الذاكرة منخفضة المستوى، المؤشرات، وأساسيات معمارية الحاسب",
-    "skill-c-badge": "أنظمة",
-    "skill-cpp-sub": "البرمجة كائنية التوجه (OOP)، مكتبة القوالب القياسية (STL)، والخوارزميات الفعالة",
-    "skill-cpp-badge": "كائنية وخوارزميات",
-    "skill-java-sub": "نماذج البرمجة الكائنية للمشاريع الكبرى، نمذجة الفئات، والبرمجة المعيارية",
-    "skill-java-badge": "برمجة كائنية",
-    "skill-html-sub": "بنية دلالية للمستندات، ترميز متوافق مع معايير إمكانية الوصول وتهيئة محركات البحث",
-    "skill-html-badge": "ترميز",
-    "skill-css-sub": "تصميم متجاوب حديث، CSS Grid، Flexbox، رموز التصميم والحركات التفاعلية",
-    "skill-css-badge": "تنسيق وتصميم",
-    "skill-js-sub": "تفاعلية جانب العميل، معالجة أحداث الـ DOM، جلب البيانات غير المتزامن و ES6+",
-    "skill-js-badge": "واجهات أمامية",
-    "skill-sql-sub": "ربط الجداول المتقدم، الاستعلامات الفرعية، التجميع، ودوال النوافذ التحليلية",
-    "skill-sql-badge": "معتمد من هاكر رانك",
-    "skill-mssql-sub": "برمجة T-SQL، الإجراءات المخزنة، المشغلات (Triggers)، وضبط فهارس الأداء",
-    "skill-mssql-badge": "قواعد بيانات مؤسسية",
-    "skill-rdbms-sub": "تصميم المخططات العلائقية، معايير ACID، تكامل المفاتيح الأجنبية، وإدارة المعاملات",
-    "skill-rdbms-badge": "معمارية بيانات",
-    "skill-bigdata-title": "مفاهيم البيانات الضخمة",
-    "skill-bigdata-sub": "الحجم والسرعة والتنوع؛ مفاهيم المعالجة الموزعة، وخطوط معالجة البيانات (ETL)",
-    "skill-bigdata-badge": "مسار مبادرة DEPI",
-    "skill-dbdesign-title": "تصميم قواعد البيانات",
-    "skill-dbdesign-sub": "مخططات الكيانات والعلاقات (ERD)، التسوية وقواعد التطبيع، والقيود الهيكلية",
-    "skill-dbdesign-badge": "نمذجة البيانات",
-    "skill-ccna-sub": "أساسيات شبكات سيسكو، نموذج OSI، تقسيم الشبكات (Subnetting)، والتوجيه والتبديل",
-    "skill-ccna-badge": "شبكات",
-    "skill-kali-sub": "توزيعة أمنية متخصصة، برمجة Bash Shell، وأدوات اختبار الاختراق",
-    "skill-kali-badge": "نظام واختبار اختراق",
-    "skill-nmap-sub": "استكشاف الشبكات، تخطيط الأجهزة النشطة، فحص المنافذ واكتشاف الخدمات",
-    "skill-nmap-badge": "استطلاع وفحص",
-    "skill-wireshark-sub": "التقاط الحزم، تشريح البروتوكولات، استكشاف أخطاء الشبكة، وتطبيق المرشحات",
-    "skill-wireshark-badge": "تحليل حزم المرور",
-    "skill-arp-title": "هجوم تزييف ARP",
-    "skill-arp-sub": "محاكاة تسميم ذاكرة ARP التخزينية، توجيه هجمات MITM، وطرق الحماية",
-    "skill-arp-badge": "مختبر هجوم الوسيط",
-    "skill-mitm-sub": "اعتراض حركة HTTP/HTTPS، فحص شهادات SSL، وتعديل الحزم في الوقت الفعلي",
-    "skill-mitm-badge": "بروكسي واعتراض",
-    "skill-ps-title": "حل المشكلات",
-    "skill-ps-sub": "تفكيك التحديات التقنية المعقدة إلى خطوات منطقية وتصحيح الأخطاء المنهجي",
-    "skill-ps-badge": "تفكير تحليلي",
-    "skill-tw-title": "العمل الجماعي",
-    "skill-tw-sub": "التعاون بين التخصصات، إدارة المشاريع عبر Git، مراجعة الأكواد، وتبادل المعرفة",
-    "skill-tw-badge": "تعاون وتكامل",
-    "skill-wp-title": "العمل تحت الضغط",
-    "skill-wp-sub": "الحفاظ على الهدوء وجودة المخرجات البرمجية خلال المواعيد النهائية الصارمة",
-    "skill-wp-badge": "مرونة وصمود",
-    "skill-comm-title": "التواصل الفعّال",
-    "skill-comm-sub": "كتابة توثيق تقني واضح، شرح القرارات المعمارية بدقة، والاستماع الفعّال",
-    "skill-comm-badge": "وضوح وتعبير",
-    "skill-adapt-title": "سرعة التكيف",
-    "skill-adapt-sub": "سرعة استيعاب لغات برمجة جديدة، بيئات العمل، أطر التطوير ومنهجيات الإنجاز",
-    "skill-adapt-badge": "عقلية نمو وتطور",
+
     "exp-num": "٠٤",
     "exp-label": "الخبرات العملية",
     "exp-title": "التعلم من خلال حل <em>مشكلات واقعية.</em>",
     "exp-depi-date": "يوليو ٢٠٢٦ <span>—</span> حتى الآن",
     "exp-depi-kicker": "متدرب مبادرة DEPI · علوم البيانات",
     "exp-depi-title": "مسار مهندس بيانات مايكروسوفت (Microsoft Data Engineer)",
-    "exp-depi-c": "بناء الأسس القوية المطلوبة للتعامل مع أحدث أنظمة ومنصات البيانات.",
-    "exp-depi-a": "التدريب المكثف على مفاهيم هندسة البيانات، قواعد البيانات، مسارات التحليل، وأدوات مايكروسوفت.",
-    "exp-depi-r": "ترسيخ مسار مهني منظم ومتوافق مع متطلبات سوق العمل نحو التخصص في هندسة البيانات.",
+    "exp-depi-c": "جمع قراءات المرور والطقس والحافلات لستة محاور.",
+    "exp-depi-a": "صممت جداول Azure SQL واستعلامات T-SQL للفريق.",
+    "exp-depi-r": "تعرض اللوحة الازدحام وآخر مواقع الحافلات وتغيّر السرعة خلال ساعتين.",
     "exp-nti-date": "سبتمبر ٢٠٢٥",
     "exp-nti-kicker": "متدرب بالمعهد القومي للاتصالات وعامل حر",
     "exp-nti-title": "الأمن السيبراني",
     "exp-nti-c": "استكشاف وتطبيق مفاهيم أمان الشبكات العملية وأبرز نقاط الهجوم والتهديدات الشائعة.",
     "exp-nti-a": "تطبيق تقنيات الاستطلاع، تحليل حزم المرور، وتقييم الثغرات الأمنية في بيئات مختبرية مخصصة.",
-    "exp-nti-r": "بناء فهم وإدراك عملي عميق لكيفية حماية الأنظمة والبيانات عبر أساسيات الأمان.",
+    "exp-nti-r": "أتممت ٦٠ ساعة تقنية و١٢ ساعة تدريب على العمل الحر.",
     "car-lbl-c": "<i>C</i> التحدي",
     "car-lbl-a": "<i>A</i> الإجراء",
     "car-lbl-r": "<i>R</i> النتيجة",
@@ -753,40 +590,28 @@
     "tab-portfolio-title": "بناء بورتفوليو احترافي ($10)",
     "tab-data-title": "تنظيف وتحليل البيانات ($10)",
     "serv-badge": "الحلول والخبرات المهنية",
-    "serv-kinetic-sub": "مرر الفأرة فوق الحروف لتجميع الكلمة • حلول برمجية احترافية لزيادة عوائد أعمالك",
-    "srv-port-badge": "موثق على مستقل وخمسات",
-    "srv-port-title": "بناء بورتفوليو شخصي احترافي متكامل",
-    "srv-port-desc": "تصميم وبرمجة صفحة هبوط شخصية سريعة ومتجاوبة بهوية فاخرة (Apple HIG)، كود نظيف وتوافق تام مع شاشات الموبايل والريتينا.",
-    "srv-price-label": "سعر الخدمة التفاعلي:",
-    "srv-port-period": "/ مشروع كامل",
-    "srv-port-base-note": "السعر الأساسي يبدأ من 10$ فقط",
-    "srv-addons-header": "إضافات وتطويرات الخدمة المتاحة (Add-ons):",
-    "srv-addon-gsap-title": "إضافة أنيميشن GSAP احترافي",
-    "srv-addon-gsap-cost": "+ $5",
-    "srv-addon-gsap-desc": "حركات تفاعلية سلسة، 3D Levitation للبطاقات، وتأثيرات الإضاءة والنيون لعناصر الموقع.",
-    "srv-addon-deploy-title": "رفع واستضافة الموقع على GitHub Pages",
-    "srv-addon-deploy-cost": "+ $5",
-    "srv-addon-deploy-desc": "إعداد مستودع Git، نشر حي فوري على دومين github.io مجاني مع شهادة أمان SSL كاملة.",
-    "srv-port-order-btn": "طلب الخدمة الآن ($<span id=\"btn-portfolio-price-display\">10</span>)",
-    "srv-port-guarantee": "🛡️ ضمان رضا كامل 100% • كود مفتوح المصدر بدون تكاليف شهرية خفية",
-    "srv-data-badge": "هندسة البيانات وبايثون",
-    "srv-data-title": "تنظيف، معالجة وهيكلة البيانات (Data Cleaning)",
-    "srv-data-desc": "فحص وتجهيز البيانات الضخمة، التعامل مع القيم المفقودة والتكرار، وتوحيد التنسيقات لجعل البيانات جاهزة 100% للتحليل أو النماذج.",
-    "srv-data-period": "/ حتى 5,000 صف",
-    "srv-data-base-note": "السعر الأساسي يبدأ من 10$ لملفات البيانات حتى 5K صف",
-    "srv-addon-dash-title": "رسم بياني تفاعلي واحد (Plotly)",
-    "srv-addon-dash-desc": "استكشف مؤشرًا واحدًا من البيانات بعد التنظيف في رسم تفاعلي مستقل.",
-    "srv-addon-script-title": "أتمتة التنظيف بسكريبت بايثون Python Pipeline",
-    "srv-addon-script-desc": "تسليم سكريبت Python كامل وموثق لإعادة تطبيق التنظيف على أي ملفات مستقبلية بضغطة زر.",
-    "srv-data-order-btn": "طلب تنظيف البيانات ($<span id=\"btn-data-price-display\">10</span>)",
-    "srv-data-guarantee": "⚡ دقة مطلقة في الأرقام • تقرير Data Quality تفصيلي مع التسليم",
-    "srv-data-studio-title": "معاينة البيانات الأولية (Raw CSV Stream)",
-    "srv-data-studio-sub": "انقر على الزر لتشغيل المعالجة البرمجية وإصلاح القيم التالفة والتكرارات",
-    "srv-data-studio-btn": "تنظيف البيانات وتصحيح القيم",
-    "proj-num": "٠٦",
+    "serv-kinetic-sub": "اختار الخدمة وقارن الباقات واطلب عرض سعر.",
+
+    "proj-num": "٠٥",
     "proj-label": "المشاريع المختارة",
     "proj-title": "مشاريع برمجية ذات <em>هدف وتأثير.</em>",
-    "proj-intro": "مجموعة مختارة من المشاريع العملية في مجالات البيانات، الأمن السيبراني، وتطوير الويب.",
+    "proj-intro": "استكشف مراحل التنفيذ ودوري والنتائج في كل مشروع.",
+    "proj-fatma-kicker": "موقع شخصي · اقتصاد",
+    "proj-fatma-title": "فاطمة الزهراء | موقع شخصي",
+    "proj-fatma-desc": "موقع لخريجة اقتصاد يجمع التدريبات البنكية والبحث العلمي والشهادات.",
+    "proj-fatma-role": "تطوير الواجهة",
+    "proj-fatma-tools": "HTML · CSS · JavaScript · GSAP",
+    "proj-fatma-c": "عرض سيرة أكاديمية طويلة بشكل سهل على الموبايل.",
+    "proj-fatma-a": "جمعت التدريبات في خط زمني وأضفت معاينة للشهادات.",
+    "proj-fatma-r": "يمكن للزائر استعراض الخبرات والشهادات وتحميل السيرة من صفحة واحدة.",
+    "proj-hamdy-kicker": "موقع شخصي · أعمال مصرفية",
+    "proj-hamdy-title": "محمد حمدي | موقع مهني",
+    "proj-hamdy-desc": "موقع شخصي لعرض خبرات المبيعات المباشرة والأعمال المصرفية والتدريب المهني.",
+    "proj-hamdy-role": "تطوير الواجهة",
+    "proj-hamdy-tools": "HTML · CSS · JavaScript",
+    "proj-hamdy-c": "فصل الخبرة العملية عن المؤهلات مع إبقاء السيرة في صفحة واحدة.",
+    "proj-hamdy-a": "صممت أقسامًا متجاوبة مع تنقل سريع وخط زمني للخبرة.",
+    "proj-hamdy-r": "يقدر الزائر ينتقل لوظيفة محددة ويراجع المؤهلات ويفتح السيرة الذاتية.",
     "proj-lbl-role": "الدور:",
     "proj-lbl-c": "التحدي",
     "proj-lbl-a": "الإجراء",
@@ -878,20 +703,9 @@
     "ach-3-kicker": "التطبيق العملي",
     "ach-3-title": "مشاريع تقنية تطبيقية",
     "ach-3-desc": "التطبيق المستمر للنظريات الأكاديمية وأسس الحماية عبر بناء مشاريع برمجية حقيقية.",
-    "test-num": "٠٨",
-    "test-label": "آراء الزملاء والعملاء",
-    "test-title": "التعاون المثمر يترك دائماً <em>أثراً إيجابياً ملموساً.</em>",
-    "test-note": "التوصيات والآراء تكتسب قيمتها من مصداقيتها. هذه البطاقات مجهزة لاستقبال شهادات وتوصيات موثقة من زملاء العمل والمشرفين.",
+
     "proj-repo-btn": "مستودع GitHub",
-    "test-1-quote": "يُظهر عمر باستمرار دقة تحليلية عالية في تصميم المخططات العلائقية وخطوط معالجة البيانات. التزامه بالبنية النظيفة ومبادئ الأمان استثنائي ومميز.",
-    "test-1-name": "أحمد مصطفى",
-    "test-1-role": "زميل DEPI · مسار البيانات",
-    "test-2-quote": "مهندس متميز ومبادر يتمتع بحس تحليلي عميق لحل المشكلات. يستوعب عمر مفاهيم تحسين قواعد البيانات وأمن الشبكات بسرعة وينفذها بمنهجية احترافية.",
-    "test-2-name": "محمود حسن",
-    "test-2-role": "موجه تقني · قواعد البيانات والأنظمة",
-    "test-3-quote": "كان التعاون مع عمر في غاية السلاسة والاحترافية. يربط بين سرعة استجابة الواجهات وهياكل البيانات القوية، مقدماً نتائج موثوقة ومتقنة في الموعد المحدد.",
-    "test-3-name": "كريم عادل",
-    "test-3-role": "قائد المشروع · زميل واجهات المستخدم",
+
     "contact-num": "٠٩",
     "contact-label": "تواصل معي",
     "contact-title": "دعنا نجعل بياناتك <em>أكثر فاعلية وتأثيراً.</em>",
@@ -922,11 +736,11 @@
     "footer-wa": "واتساب ↖",
     "footer-freelance-label": "العمل الحر:",
     "footer-whoami-label": "من أنا",
-    "footer-whoami-bio": "عمر عبيد. مهندس بيانات وأخصائي أمن سيبراني يبني حلول بيانات آمنة وقابلة للتطوير.",
+    "footer-whoami-bio": "عمر عبيد. هندسة البيانات والتحليلات والأتمتة في القاهرة، مصر.",
     "footer-copyright": "عمر عبيد. جميع الحقوق محفوظة.",
     "footer-back-to-top": "العودة للأعلى ↑",
     "modal-cv-kicker": "السيرة الذاتية <span>•</span> عمر عبيد",
-    "modal-cv-title": "معاينة السيرة الذاتية (CV)",
+    "modal-cv-title": "اختار نسخة السيرة الذاتية",
     "modal-cv-fmt-lbl": "الصيغة:",
     "modal-cv-fmt-val": "PDF و DOCX • نسخة موثقة محدثة",
     "modal-cv-dl-btn": "فتح في Google Drive / تحميل",
@@ -1018,9 +832,8 @@
       syncProjectCounterLanguage();
     }
 
-    if (typeof window.syncServicesPrices === 'function') {
-      window.syncServicesPrices();
-    }
+    document.dispatchEvent(new Event('portfolio:language'));
+
 
     if (typeof window.ScrollTrigger !== 'undefined') {
       setTimeout(() => window.ScrollTrigger.refresh(), 60);
@@ -1036,53 +849,6 @@
       const newLang = document.documentElement.lang === 'ar' ? 'en' : 'ar';
       localStorage.setItem('omar-lang', newLang);
       setLanguage(newLang);
-    });
-  });
-
-  // Skills Tabs Switching & Keyboard Accessibility
-  const skillsTabs = document.querySelectorAll('.skills-tab');
-  const skillsPanels = document.querySelectorAll('.skills-panel');
-
-  skillsTabs.forEach((tab, index) => {
-    tab.addEventListener('click', () => {
-      skillsTabs.forEach((t) => {
-        t.classList.remove('active');
-        t.setAttribute('aria-selected', 'false');
-        t.setAttribute('tabindex', '-1');
-      });
-      tab.classList.add('active');
-      tab.setAttribute('aria-selected', 'true');
-      tab.setAttribute('tabindex', '0');
-
-      const targetPanelId = tab.getAttribute('aria-controls');
-      skillsPanels.forEach((panel) => {
-        if (panel.id === targetPanelId) {
-          panel.classList.add('active');
-          panel.removeAttribute('hidden');
-        } else {
-          panel.classList.remove('active');
-          panel.setAttribute('hidden', '');
-        }
-      });
-    });
-
-    tab.addEventListener('keydown', (event) => {
-      let targetIndex = null;
-      if (event.key === 'ArrowRight') {
-        targetIndex = (index + 1) % skillsTabs.length;
-      } else if (event.key === 'ArrowLeft') {
-        targetIndex = (index - 1 + skillsTabs.length) % skillsTabs.length;
-      } else if (event.key === 'Home') {
-        targetIndex = 0;
-      } else if (event.key === 'End') {
-        targetIndex = skillsTabs.length - 1;
-      }
-
-      if (targetIndex !== null) {
-        event.preventDefault();
-        skillsTabs[targetIndex].focus();
-        skillsTabs[targetIndex].click();
-      }
     });
   });
 
@@ -1126,7 +892,7 @@
   });
 
   // Accurate Scroll Spy with distinct bounding calculation for nested #certificates
-  const navTargetIds = ['home', 'about', 'skills', 'education', 'projects', 'certificates', 'contact'];
+  const navTargetIds = ['home', 'about', 'skills', 'education', 'projects', 'certificates', 'services', 'contact'];
 
   function updateScrollSpy() {
     if (isNavClicking) return;
@@ -1588,7 +1354,7 @@
   // Continuous GSAP breathing + shimmer loop on Hero name ("Omar Ebied.")
   let heroNameLoopStarted = false;
   const startHeroNameLoop = () => {
-    if (heroNameLoopStarted || typeof window.gsap === 'undefined') return;
+    if (prefersReducedMotion || heroNameLoopStarted || typeof window.gsap === 'undefined') return;
     heroNameLoopStarted = true;
     const heroNameFx = document.querySelector('.hero-name-fx');
     const heroNameLast = document.querySelector('.hero-name-last, .hero h1 em');
@@ -1664,6 +1430,7 @@
       onComplete: finishPreloader
     });
 
+    preTl.timeScale(1.65);
     preloaderLogoPaths.forEach((path) => {
       if (typeof path.getTotalLength !== 'function') return;
       const length = path.getTotalLength();
@@ -1712,7 +1479,7 @@
           duration: 0.95,
           ease: 'power3.inOut',
           onStart: () => {
-            setTimeout(revealHeroText, 420);
+            setTimeout(revealHeroText, 125);
           }
         },
         '+=0.12'
@@ -1926,7 +1693,11 @@
     if (!allProjectCards.length) return;
     const clampedIdx = Math.max(0, Math.min(allProjectCards.length - 1, index));
     const card = allProjectCards[clampedIdx];
-    const numStr = card.getAttribute('data-project-num') || `${formatProjectNumber(clampedIdx + 1)}.`;
+    if (card.hidden) return;
+    const shown = allProjectCards.filter(item => !item.hidden);
+    if (stickyTotalEl) stickyTotalEl.textContent = '/ ' + formatProjectNumber(shown.length);
+    stickyDots.forEach((dot,i) => dot.hidden = allProjectCards[i].hidden);
+    const numStr = `${formatProjectNumber(shown.indexOf(card) + 1)}.`;
     const h3 = card.querySelector('h3');
     const i18nKey = h3 ? h3.getAttribute('data-i18n') : null;
     const titleText = getLocalizedProjectTitle(card);
@@ -1974,6 +1745,7 @@
     let minDistance = Infinity;
 
     for (let i = 0; i < allProjectCards.length; i++) {
+      if (allProjectCards[i].hidden) continue;
       const rect = allProjectCards[i].getBoundingClientRect();
       let distance;
       if (viewportCenter >= rect.top && viewportCenter <= rect.bottom) {
@@ -2010,6 +1782,7 @@
     });
   }
 
+  window.addEventListener('projectsfiltered', () => updateProjectIndexFromViewport(true));
   let projectCounterRaf = null;
   const handleProjectCounterScroll = () => {
     if (!projectCounterRaf) {
@@ -2494,51 +2267,6 @@
 
   // 18. GSAP + ScrollTrigger Staggered Reveal Animations for Skills & Certificates
   if (typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined') {
-    // Active skill panel cards staggered reveal
-    const activeSkillCards = window.gsap.utils.toArray('.skills-panel.active .skill-item-card');
-    if (activeSkillCards.length) {
-      window.gsap.fromTo(
-        activeSkillCards,
-        { opacity: 0, y: 24 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.55,
-          stagger: 0.06,
-          ease: 'power2.out',
-          clearProps: 'transform',
-          scrollTrigger: {
-            trigger: '.skills-tabs-container',
-            start: 'top 86%',
-            once: true
-          }
-        }
-      );
-    }
-
-    // Stagger skill cards when switching tabs
-    skillsTabs.forEach((tab) => {
-      tab.addEventListener('click', () => {
-        const targetPanelId = tab.getAttribute('aria-controls');
-        const panel = targetPanelId ? document.getElementById(targetPanelId) : null;
-        if (panel) {
-          const cards = panel.querySelectorAll('.skill-item-card');
-          window.gsap.fromTo(
-            cards,
-            { opacity: 0, y: 16 },
-            {
-              opacity: 1,
-              y: 0,
-              duration: 0.4,
-              stagger: 0.04,
-              ease: 'power2.out',
-              clearProps: 'transform'
-            }
-          );
-        }
-      });
-    });
-
     // Certificate cards staggered reveal
     const certCards = window.gsap.utils.toArray('.certificate-card');
     if (certCards.length) {
@@ -2950,11 +2678,7 @@
   }
 })();
 
-
-
-
 /* ========================================================================= */
-
 
 /* ========================================================================= */
 /* === SERVICES SECTION INTERACTIVE CONFIGURATOR & KINETIC GSAP ENGINE === */
@@ -3064,39 +2788,11 @@
     }
 
     // -------------------------------------------------------------
-    // 2. Category Tabs Switching (Portfolio vs Data Cleaning)
-    // -------------------------------------------------------------
-    const catTabs = servicesSection.querySelectorAll('.services-cat-tab');
-    const stagePortfolio = servicesSection.querySelector('#stage-portfolio');
-    const selectService = (selected) => {
-      if (selected.classList.contains('active')) return;
-      catTabs.forEach((tab) => {
-        const active = tab === selected;
-        const category = tab.dataset.category;
-        tab.classList.toggle('active', active);
-        tab.setAttribute('aria-selected', String(active));
-        const panels = servicesSection.querySelectorAll('#stage-' + category + ', #card-' + category + '-config');
-        panels.forEach((panel) => {
-          panel.classList.toggle('active', active);
-          panel.style.display = active ? 'block' : 'none';
-          if (active && typeof gsap !== 'undefined' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-            gsap.fromTo(panel, { opacity: 0, y: 15 }, { opacity: 1, y: 0, duration: 0.4, overwrite: true });
-          }
-        });
-      });
-      if (selected.dataset.category === 'portfolio') window.fitFatmaPreviewToBox?.();
-      window.ScrollTrigger?.refresh();
-    };
-    catTabs.forEach(tab => tab.addEventListener('click', () => selectService(tab)));
-    const showBI = () => selectService(servicesSection.querySelector('#tab-bi-btn'));
-    window.addEventListener('hashchange', () => {
-      if (location.hash === '#dashboard-studio') showBI();
-    });
 
     // -------------------------------------------------------------
     // 3. Portfolio Configurator ($10 Base + Add-on Toggles)
     // -------------------------------------------------------------
-    const portfolioTotalPrice = servicesSection.querySelector('#portfolio-total-price');
+    const stagePortfolio = servicesSection.querySelector('#stage-portfolio');
     const addonGsapToggle = servicesSection.querySelector('#addon-gsap-toggle');
     const addonDeployToggle = servicesSection.querySelector('#addon-deploy-toggle');
 
@@ -3153,15 +2849,7 @@
 
     let gsapActiveTweens = [];
 
-    const updatePortfolioPrice = () => {
-      let total = 10;
-      if (addonGsapToggle && addonGsapToggle.checked) total += 5;
-      if (addonDeployToggle && addonDeployToggle.checked) total += 5;
 
-      if (portfolioTotalPrice) portfolioTotalPrice.textContent = total;
-      const currentPriceDisplays = servicesSection.querySelectorAll('#btn-portfolio-price-display');
-      currentPriceDisplays.forEach(el => { el.textContent = total; });
-    };
 
     // On phones the stage sits above the configurator; bring it into view so the
     // client immediately sees the live animation / deployment effect.
@@ -3170,13 +2858,6 @@
       const stage = servicesSection.querySelector('#stage-portfolio');
       if (stage && typeof stage.scrollIntoView === 'function') {
         stage.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      }
-    };
-
-    window.syncServicesPrices = () => {
-      updatePortfolioPrice();
-      if (typeof updateDataPrice === 'function') {
-        updateDataPrice();
       }
     };
 
@@ -3288,7 +2969,7 @@
 
     if (addonGsapToggle) {
       addonGsapToggle.addEventListener('change', () => {
-        updatePortfolioPrice();
+
         revealPreviewOnMobile();
         if (addonGsapToggle.checked) {
           startGsapMotion();
@@ -3300,7 +2981,7 @@
 
     if (addonDeployToggle) {
       addonDeployToggle.addEventListener('change', () => {
-        updatePortfolioPrice();
+
         revealPreviewOnMobile();
 
         if (addonDeployToggle.checked) {
@@ -3314,7 +2995,7 @@
                 ease: 'power2.inOut',
                 onComplete: () => {
                   if (miniBrowserUrl) {
-                    miniBrowserUrl.textContent = 'https://fatma-ebied.github.io';
+                    miniBrowserUrl.textContent = 'https://momr09989-code.github.io/fatma-portfolio/';
                     miniBrowserUrl.style.color = '#8EB69B';
                   }
                   if (!addonGsapToggle || !addonGsapToggle.checked) {
@@ -3334,7 +3015,7 @@
           // Revert to Preview
           if (deployProgressBar) deployProgressBar.style.width = '0%';
           if (miniBrowserUrl) {
-            miniBrowserUrl.textContent = 'https://fatma-portfolio.dev';
+            miniBrowserUrl.textContent = 'fatma-portfolio / preview';
             miniBrowserUrl.style.color = '';
           }
           if (!addonGsapToggle || !addonGsapToggle.checked) {
@@ -3350,116 +3031,6 @@
       });
     }
 
-    // -------------------------------------------------------------
-    // 4. Data Cleaning Configurator & Interactive Studio
-    // -------------------------------------------------------------
-    const dataTotalPrice = servicesSection.querySelector('#data-total-price');
-    const btnDataPriceDisplay = servicesSection.querySelector('#btn-data-price-display');
-    const addonDataDashToggle = servicesSection.querySelector('#addon-data-dash-toggle');
-    const addonDataScriptToggle = servicesSection.querySelector('#addon-data-script-toggle');
-
-    const updateDataPrice = () => {
-      let total = 10;
-      if (addonDataDashToggle && addonDataDashToggle.checked) total += 10;
-      if (addonDataScriptToggle && addonDataScriptToggle.checked) total += 5;
-
-      if (dataTotalPrice) dataTotalPrice.textContent = total;
-      if (btnDataPriceDisplay) btnDataPriceDisplay.textContent = total;
-    };
-
-    if (addonDataDashToggle) addonDataDashToggle.addEventListener('change', updateDataPrice);
-    if (addonDataScriptToggle) addonDataScriptToggle.addEventListener('change', updateDataPrice);
-
-    // Interactive Clean Button Execution
-    const btnRunClean = servicesSection.querySelector('#btn-run-clean');
-    const btnRunCleanText = servicesSection.querySelector('#btn-run-clean-text');
-    const dataScanBar = servicesSection.querySelector('#data-scan-bar');
-    const dataRowDuplicate = servicesSection.querySelector('#data-row-duplicate');
-    const cellNullEmail = servicesSection.querySelector('#cell-null-email');
-    const cellInvalidDate = servicesSection.querySelector('#cell-invalid-date');
-    const cellInvalidAge = servicesSection.querySelector('#cell-invalid-age');
-    const pillDirty1 = servicesSection.querySelector('#pill-dirty-1');
-    const cellNullEmail2 = servicesSection.querySelector('#cell-null-email2');
-    const pillDirty2 = servicesSection.querySelector('#pill-dirty-2');
-    const metricNulls = servicesSection.querySelector('#metric-nulls');
-    const metricDupes = servicesSection.querySelector('#metric-dupes');
-    const metricScore = servicesSection.querySelector('#metric-score');
-    const dataStudioStatus = servicesSection.querySelector('#data-studio-status');
-
-    let isCleaned = false;
-
-    if (btnRunClean) {
-      btnRunClean.addEventListener('click', () => {
-        if (isCleaned) return;
-        isCleaned = true;
-
-        const isAr = document.documentElement.lang === 'ar';
-        if (btnRunCleanText) btnRunCleanText.textContent = isAr ? 'جاري التنظيف والمعالجة...' : 'Cleaning & Validating Data...';
-
-        // 1. Run Scan Bar
-        if (typeof gsap !== 'undefined' && dataScanBar) {
-          gsap.fromTo(dataScanBar, 
-            { top: '0%', opacity: 1 }, 
-            { top: '100%', opacity: 1, duration: 0.85, ease: 'power1.inOut', onComplete: () => {
-              gsap.to(dataScanBar, { opacity: 0, duration: 0.2 });
-            }}
-          );
-        }
-
-        // 2. Purge Duplicate Row
-        setTimeout(() => {
-          if (dataRowDuplicate && typeof gsap !== 'undefined') {
-            gsap.to(dataRowDuplicate, {
-              opacity: 0,
-              backgroundColor: 'rgba(239, 68, 68, 0.2)',
-              duration: 0.4,
-              onComplete: () => {
-                dataRowDuplicate.style.display = 'none';
-              }
-            });
-          }
-
-          // 3. Fix corrupted / null cells
-          if (cellNullEmail) {
-            cellNullEmail.textContent = 'sarah.o@gmail.com';
-            cellNullEmail.className = 'cell-cleaned';
-          }
-          if (cellInvalidDate) {
-            cellInvalidDate.textContent = '2024-02-28';
-            cellInvalidDate.className = 'cell-cleaned';
-          }
-          if (cellInvalidAge) {
-            cellInvalidAge.textContent = '26';
-            cellInvalidAge.className = 'cell-cleaned';
-          }
-          if (pillDirty1) {
-            pillDirty1.textContent = 'Clean';
-            pillDirty1.className = 'cell-pill pill-ok';
-          }
-
-          if (cellNullEmail2) {
-            cellNullEmail2.textContent = 'fatima.n@univ.edu';
-            cellNullEmail2.className = 'cell-cleaned';
-          }
-          if (pillDirty2) {
-            pillDirty2.textContent = 'Clean';
-            pillDirty2.className = 'cell-pill pill-ok';
-          }
-
-          // 4. Update Metrics
-          if (metricNulls) metricNulls.textContent = '0';
-          if (metricDupes) metricDupes.textContent = '0';
-          if (metricScore) metricScore.textContent = '100%';
-          if (dataStudioStatus) dataStudioStatus.textContent = isAr ? 'جاهز ونظيف' : 'Cleaned & Ready';
-
-          if (btnRunCleanText) btnRunCleanText.textContent = isAr ? '✓ تم تنظيف وتصحيح البيانات بنجاح' : '✓ Data Cleaned & Validated Successfully';
-          if (btnRunClean) {
-            btnRunClean.style.background = 'linear-gradient(135deg, #10b981, #059669)';
-            btnRunClean.style.borderColor = '#34d399';
-          }
-        }, 600);
-      });
-    }
   };
 
   if (document.readyState === 'loading') {

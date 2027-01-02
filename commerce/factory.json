@@ -1,0 +1,25 @@
+{
+  "name": "CommerceLab",
+  "properties": {
+    "parameters": {
+      "lake_root": { "type": "String" },
+      "notebook_path": { "type": "String" }
+    },
+    "activities": [
+      {
+        "name": "ProcessOrders",
+        "type": "DatabricksNotebook",
+        "linkedServiceName": {
+          "referenceName": "DatabricksLab",
+          "type": "LinkedServiceReference"
+        },
+        "typeProperties": {
+          "notebookPath": { "value": "@pipeline().parameters.notebook_path", "type": "Expression" },
+          "baseParameters": {
+            "lake_root": { "value": "@pipeline().parameters.lake_root", "type": "Expression" }
+          }
+        }
+      }
+    ]
+  }
+}
