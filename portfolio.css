@@ -13,11 +13,8 @@ html[lang=ar] .tool-line{text-align:right}
 #about .metrics{grid-template-columns:1fr 1.5fr 1fr 1fr 1.2fr;gap:10px}
 #about .metrics>div{padding-inline:14px 0;border:none;border-inline-start:1px solid var(--line)}
 #about .metrics strong{display:block;font:600 clamp(18px,2.1vw,27px)/1.5 var(--serif);letter-spacing:-.03em;color:var(--text);text-align:inherit}
-.cv-files{display:grid;gap:12px;padding:22px}
-.cv-files a,.recommend button{display:flex;justify-content:space-between;align-items:center;gap:14px;border:1px solid var(--line);padding:18px;border-radius:14px;color:var(--text);background:var(--surface)}
-.cv-files small,.recommend small{color:var(--muted)}
-#cv-modal .cv-modal-dialog{width:min(510px,93vw)!important;height:auto!important}
-#cv-modal .cv-modal-body{height:auto!important;min-height:0!important}
+.recommend button{display:flex;justify-content:space-between;align-items:center;gap:14px;border:1px solid var(--line);padding:18px;border-radius:14px;color:var(--text);background:var(--surface)}
+.recommend small{color:var(--muted)}
 #toolbox{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
 #toolbox article,.quote-card,.lab-stage,.compare-grid button{background:linear-gradient(135deg,var(--surface),color-mix(in srgb,var(--surface-raised) 65%,var(--bg)));border:1px solid var(--line);border-radius:20px}
 #toolbox article{padding:19px;position:relative;transition:border-color .3s}
@@ -28,7 +25,7 @@ html[lang=ar] .tool-line{text-align:right}
 .skill-links,.chip-row,.case-links,.order-actions{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
 .skill-links :is(button,a),.chip-row button,.case-links a,.case-links button,.case-button,.cta,.levels button{font:600 13px/1.45 var(--serif);border:1px solid var(--line);padding:10px 15px;background:var(--surface);color:var(--text);border-radius:10px;transition:background .2s,transform .2s,border-color .2s}
 .skill-links :is(button,a){padding:7px 10px;color:var(--muted);font-size:12px}
-.skill-links :is(button,a):hover,.chip-row button:hover,.case-links :is(a,button):hover,.levels button:hover,.recommend button:hover,.cv-files a:hover,#toolbox article:hover{border-color:var(--muted);color:var(--text)}
+.skill-links :is(button,a):hover,.chip-row button:hover,.case-links :is(a,button):hover,.levels button:hover,.recommend button:hover,#toolbox article:hover{border-color:var(--muted);color:var(--text)}
 .inline-link{font-size:13px!important;font-weight:600!important;color:var(--muted)!important;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line);padding:5px 0!important}
 .inline-link:hover{text-decoration-color:currentColor}
 .career summary{margin-block:12px;color:var(--muted);font-weight:600;font-size:14px}
@@ -187,3 +184,52 @@ html[lang=ar] .overline,html[lang=ar] .featured-label,html[lang=ar] .delivery{fo
 .folio-dialog .case-copy .project-desc{display:block;-webkit-line-clamp:unset}
 .order-form :disabled{cursor:wait}
 .career[open] summary{color:var(--text)}
+
+/* Single, responsive, in-page CV in the original white and navy style. */
+#cv-modal .cv-modal-dialog{width:min(842px,100%);max-height:92vh;max-height:92dvh}
+#cv-modal .cert-modal-header{flex:none;padding:14px 22px}
+#cv-modal .cert-modal-header .card-kicker{font-size:11px;letter-spacing:.08em}
+#cv-modal .cv-modal-body{display:block;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:12px;background:var(--surface);scrollbar-color:var(--muted) var(--surface)}
+#cv-modal .cv-modal-body:focus-visible{outline:2px solid var(--cyan);outline-offset:-3px}
+#cv-modal .cv-document{font:15px/1.36 Calibri,"Segoe UI",Arial,sans-serif;text-align:left;letter-spacing:normal;color:#333;overflow-wrap:anywhere}
+#cv-modal .cv-sheet{background:white;padding:38px clamp(20px,5vw,54px) 50px;border-radius:3px;box-shadow:0 4px 15px #03191340}
+#cv-modal .cv-sheet+.cv-sheet{margin-top:14px}
+#cv-modal .cv-sheet :is(p,li,em,strong,a,h4,ul){font-family:inherit;line-height:inherit;letter-spacing:normal;text-transform:none;color:inherit}
+#cv-modal .cv-sheet p,#cv-modal .cv-sheet li{margin:3px 0;font-size:1em;font-weight:400}
+#cv-modal .cv-sheet strong{font-weight:700}
+#cv-modal .cv-sheet em{color:#555;font-size:.94em;font-style:italic}
+#cv-modal .cv-sheet h4{font-size:1.1em;font-weight:700;color:#1f3864;border-bottom:1.2px solid #1f3864;padding-bottom:3px;margin:19px 0 10px}
+#cv-modal .cv-sheet h4:first-child{margin-top:0}
+#cv-modal .cv-sheet .cv-entry{margin:11px 0 3px;font-size:1.04em}
+#cv-modal .cv-sheet .cv-entry em{margin-left:6px}
+#cv-modal .cv-sheet ul{display:block;margin:3px 0 9px;padding-inline-start:2.85em;list-style:disc outside}
+#cv-modal .cv-sheet li{display:list-item;padding-inline-start:.42em}
+#cv-modal .cv-sheet p a{text-decoration:underline;text-decoration-color:#bbc7d8;text-underline-offset:2px}
+#cv-modal .cv-sheet p a:hover{color:#1f3864;text-decoration-color:currentColor}
+#cv-modal .cv-sheet a:focus-visible{outline:2px solid #3267ae;outline-offset:3px}
+#cv-modal .cv-mast{text-align:center;border-bottom:2px solid #1f3864;padding-bottom:24px}
+#cv-modal .cv-mast strong{display:block;color:#1f3864;font-size:1.86em;line-height:1.15}
+#cv-modal .cv-mast em{display:block;font-size:1.06em;margin:5px 0}
+#cv-modal .cv-mast p{font-size:.93em}
+#cv-modal .cv-mast a{display:inline-block;color:white;background:#1f3864;font-size:.91em;font-weight:700;padding:6px 30px;margin-top:5px}
+@media(max-width:650px){
+  #cv-modal{padding:7px}
+  #cv-modal .cv-modal-dialog{max-height:96vh;max-height:96dvh}
+  #cv-modal .cv-modal-body{padding:5px}
+  #cv-modal .cv-document{font-size:15px;line-height:1.45}
+  #cv-modal .cv-sheet{padding:24px 16px 32px}
+  #cv-modal .cv-sheet ul{padding-inline-start:1.3em}
+  #cv-modal .cv-sheet li{padding-inline-start:0}
+  #cv-modal .cv-mast strong{font-size:1.5em}
+  #cv-modal .cv-sheet .cv-entry em{display:block;margin:2px 0}
+  #cv-modal .cert-modal-header{padding:10px 15px}
+  #cv-modal .cert-modal-header h3{font-size:17px}
+}
+#cv-modal .cert-modal-header{background:var(--surface)!important;border-color:var(--line)}
+#cv-modal .cert-modal-heading .card-kicker{color:var(--muted)!important}
+#cv-modal #modal-title-cv{color:var(--text)!important}
+@media(max-width:560px){
+  #cv-modal .cv-mast .cv-contact-line span{display:block}
+  #cv-modal .cv-mast .cv-contact-line i{display:none}
+}
+#cv-modal .cv-mast .cv-contact-line i{font-style:normal;padding-inline:.3em}

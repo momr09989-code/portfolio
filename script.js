@@ -148,7 +148,7 @@
     "hero-role": "Data Engineer | Analytics & Automation",
     "hero-usp": "I build data pipelines, automate reporting and turn spreadsheets into Power BI dashboards that help teams decide what to do next.",
     "hero-cta-work": "View My Work",
-    "hero-cta-cv": "Download CV",
+    "hero-cta-cv": "Open CV",
     "bi-featured": "Power BI Dashboards ($25+)",
     "bi-title": "Interactive Business Dashboards",
     "bi-desc": "Turn your Excel files into a sales dashboard. Try the café demo to compare branches and see how reducing waste changes profit.",
@@ -416,11 +416,8 @@
     "footer-whoami-bio": "Omar Ebied. Data pipelines, analytics and automation in Cairo, Egypt.",
     "footer-copyright": "Omar Ebied. All rights reserved.",
     "footer-back-to-top": "Back to top ↑",
-    "modal-cv-kicker": "Curriculum Vitae <span>•</span> Omar Ebied",
-    "modal-cv-title": "Choose a CV to download",
-    "modal-cv-fmt-lbl": "Format:",
-    "modal-cv-fmt-val": "PDF &amp; DOCX • Verified Version",
-    "modal-cv-dl-btn": "Open in Drive / Download",
+    "modal-cv-kicker": "Curriculum Vitae",
+    "modal-cv-title": "Omar Mohamed Ebied",
     "modal-hr-kicker": "HackerRank <span>•</span> Verified Credential",
     "modal-kaggle-kicker": "Kaggle <span>•</span> Verified Credential",
     "modal-nti-kicker": "National Telecommunication Institute <span>•</span> Physical Certificate",
@@ -470,7 +467,7 @@
     "hero-role": "مهندس بيانات | تحليلات وأتمتة",
     "hero-usp": "أبني مسارات للبيانات وأؤتمت التقارير وأحوّل ملفات Excel إلى لوحات Power BI تساعد الفرق على اتخاذ قراراتها.",
     "hero-cta-work": "استعرض أعمالي",
-    "hero-cta-cv": "تحميل السيرة الذاتية",
+    "hero-cta-cv": "Open CV",
     "bi-featured": "لوحات Power BI (من ٢٥ دولار)",
     "bi-title": "لوحات بيانات تفاعلية للأعمال",
     "bi-desc": "حوّل ملفات إكسل للوحة مبيعات تفاعلية. جرّب مثال الكافيه وقارن الفروع وشوف تأثير تقليل الهالك على الربح.",
@@ -739,11 +736,8 @@
     "footer-whoami-bio": "عمر عبيد. هندسة البيانات والتحليلات والأتمتة في القاهرة، مصر.",
     "footer-copyright": "عمر عبيد. جميع الحقوق محفوظة.",
     "footer-back-to-top": "العودة للأعلى ↑",
-    "modal-cv-kicker": "السيرة الذاتية <span>•</span> عمر عبيد",
-    "modal-cv-title": "اختار نسخة السيرة الذاتية",
-    "modal-cv-fmt-lbl": "الصيغة:",
-    "modal-cv-fmt-val": "PDF و DOCX • نسخة موثقة محدثة",
-    "modal-cv-dl-btn": "فتح في Google Drive / تحميل",
+    "modal-cv-kicker": "السيرة الذاتية",
+    "modal-cv-title": "عمر محمد عبيد",
     "modal-hr-kicker": "هاكر رانك <span>•</span> اعتماد رسمي موثق",
     "modal-kaggle-kicker": "كاجل <span>•</span> اعتماد رسمي موثق",
     "modal-nti-kicker": "المعهد القومي للاتصالات <span>•</span> شهادة ورقية معتمدة",
@@ -1036,6 +1030,7 @@
     });
     lastFocusedElement = document.activeElement;
     modal.classList.add('is-open');
+    if (modalId === 'cv-modal') modal.querySelector('.cv-modal-body').scrollTop = 0;
     modal.setAttribute('aria-hidden', 'false');
     body.classList.add('modal-open');
     syncLenisScrollState();
@@ -1086,16 +1081,6 @@
       }
     });
   });
-
-  // Dedicated smooth trigger for View CV button
-  const heroCvBtn = document.querySelector('.hero-cv-btn');
-  if (heroCvBtn) {
-    heroCvBtn.addEventListener('click', (event) => {
-      event.preventDefault();
-      event.stopPropagation();
-      openCertModal('cv-modal');
-    });
-  }
 
   // Handle close buttons inside any modal
   document.querySelectorAll('.cert-modal [data-close-modal], .modal [data-close-modal], .cert-modal-close, .modal-close').forEach((btn) => {
